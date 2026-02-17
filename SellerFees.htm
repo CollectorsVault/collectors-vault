@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Fees - Collectors Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gold: #d4af37; --bright-gold: #f4d03f; --accent-blue: #3b82f6;
+            --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+            --bg-primary: #000000; --bg-card: #111111; --bg-elevated: #1a1a1a;
+            --text-primary: #e5e7eb; --text-secondary: #9ca3af;
+            --border: #1f2937; --border-bright: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-primary);
+            color: var(--text-primary); line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem; background: var(--bg-elevated);
+            color: var(--primary-gold); border: 1px solid var(--border-bright);
+            padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; cursor: pointer;
+            transition: all 0.3s ease; margin-bottom: 2rem; text-decoration: none;
+        }
+        .back-btn:hover {
+            background: var(--bg-card); border-color: var(--primary-gold); transform: translateY(-2px);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 800;
+            margin-bottom: 1rem; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .subtitle { color: var(--text-secondary); font-size: 1.125rem; margin-bottom: 3rem; }
+        
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(244, 208, 63, 0.15));
+            border: 2px solid var(--primary-gold); border-radius: 16px;
+            padding: 3rem; text-align: center; margin-bottom: 3rem;
+        }
+        .hero-title {
+            font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.5rem;
+        }
+        .hero-text { color: var(--text-secondary); font-size: 1.125rem; }
+        
+        /* Comparison Table */
+        .comparison-section {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 2.5rem; margin-bottom: 3rem;
+        }
+        .section-title {
+            font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        
+        .comparison-table {
+            overflow-x: auto; margin-bottom: 2rem;
+        }
+        table {
+            width: 100%; border-collapse: collapse; min-width: 600px;
+        }
+        thead th {
+            background: var(--bg-elevated); padding: 1.25rem 1rem;
+            text-align: left; font-weight: 700; border-bottom: 2px solid var(--border);
+            color: var(--text-primary); font-size: 0.9375rem;
+        }
+        tbody td {
+            padding: 1.25rem 1rem; border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        tbody tr:hover { background: var(--bg-elevated); }
+        
+        .platform-name {
+            font-weight: 700; font-size: 1.125rem; color: var(--text-primary);
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .platform-logo { font-size: 1.5rem; }
+        .best-value {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); padding: 0.375rem 0.75rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.5px; margin-left: 0.5rem;
+        }
+        .price-highlight {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary-gold);
+        }
+        .savings {
+            color: var(--success); font-weight: 600; font-size: 0.875rem;
+        }
+        
+        /* Fee Breakdown */
+        .fee-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem; margin-bottom: 3rem;
+        }
+        .fee-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 2rem; transition: all 0.3s ease;
+        }
+        .fee-card:hover {
+            border-color: var(--primary-gold); transform: translateY(-4px);
+        }
+        .fee-card-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary-gold);
+            margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .fee-card-icon { font-size: 2rem; }
+        .fee-amount {
+            font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .fee-description { color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .fee-details {
+            background: var(--bg-elevated); padding: 1rem; border-radius: 8px;
+            border-left: 3px solid var(--primary-gold);
+        }
+        .fee-details ul { list-style: none; padding: 0; margin: 0; }
+        .fee-details li {
+            padding: 0.5rem 0; color: var(--text-secondary);
+            display: flex; align-items: flex-start; gap: 0.5rem;
+        }
+        .fee-details li::before {
+            content: '✓'; color: var(--success); font-weight: 700; flex-shrink: 0;
+        }
+        
+        /* Calculator */
+        .calculator {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 2.5rem; margin-bottom: 3rem;
+        }
+        .calculator-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+            align-items: start;
+        }
+        .calculator-input {
+            background: var(--bg-elevated); padding: 2rem; border-radius: 12px;
+        }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-label {
+            display: block; font-weight: 600; margin-bottom: 0.5rem;
+            color: var(--primary-gold); font-size: 0.9375rem;
+        }
+        .input-field {
+            width: 100%; padding: 0.875rem; border: 1px solid var(--border-bright);
+            border-radius: 8px; background: var(--bg-card); color: var(--text-primary);
+            font-size: 1rem; font-weight: 600;
+        }
+        .input-field:focus {
+            outline: none; border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        .calculator-results {
+            background: var(--bg-elevated); padding: 2rem; border-radius: 12px;
+        }
+        .result-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 0; border-bottom: 1px solid var(--border);
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-label { color: var(--text-secondary); font-weight: 500; }
+        .result-value {
+            font-size: 1.25rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .result-highlight {
+            background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--success);
+            padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;
+        }
+        .result-highlight-title {
+            font-weight: 700; color: var(--success); margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+        .result-highlight-amount {
+            font-size: 2rem; font-weight: 800; color: var(--success);
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem; border-radius: 8px; margin: 2rem 0;
+        }
+        .success-box {
+            background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success);
+            padding: 1.5rem; border-radius: 8px; margin: 2rem 0;
+        }
+        
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(244, 208, 63, 0.15));
+            border: 2px solid var(--primary-gold); border-radius: 16px;
+            padding: 3rem; text-align: center;
+        }
+        .btn-primary {
+            display: inline-block; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); border: none; padding: 1rem 3rem;
+            border-radius: 8px; font-weight: 700; font-size: 1.125rem;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+            margin-top: 1rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            .hero-title { font-size: 1.75rem; }
+            .calculator-grid { grid-template-columns: 1fr; }
+            .fee-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="CollectorsVault_GoldTheme.htm" class="back-btn">← Back to Home</a>
+        
+        <h1>Seller Fees</h1>
+        <p class="subtitle">Simple, transparent pricing that beats eBay and Amazon</p>
+
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <div class="hero-title">Simple, Transparent Pricing</div>
+            <div class="hero-subtitle">No Hidden Fees. No Surprises.</div>
+            <div class="hero-text">Keep more of your hard-earned money with our straightforward fee structure</div>
+        </div>
+
+        <!-- Fee Overview -->
+        <div class="comparison-section">
+            <div class="section-title">Our Fee Structure</div>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.125rem;">
+                We believe in keeping things simple. Here's exactly what you'll pay when you sell on Collectors Vault.
+            </p>
+            
+            <div style="background: var(--bg-elevated); padding: 2.5rem; border-radius: 12px; border: 2px solid var(--primary-gold); margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 0.5rem;">Listing Fee</div>
+                        <div style="font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">FREE</div>
+                        <div style="color: var(--text-secondary); margin-top: 0.5rem;">List unlimited items</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 0.5rem;">Commission</div>
+                        <div style="font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">11.25%</div>
+                        <div style="color: var(--text-secondary); margin-top: 0.5rem;">On final sale price</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 0.5rem;">Payment Processing</div>
+                        <div style="font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 0.5rem;">2.35% + $0.30</div>
+                        <div style="color: var(--text-secondary); margin-top: 0.5rem;">Standard PayPal fee</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-box">
+                <p style="margin: 0; color: var(--text-primary);"><strong>💰 Example:</strong> On a $100 sale, you pay just <strong>$13.95 in total fees</strong> and keep <strong>$96.05</strong>. That's it - no hidden charges!</p>
+            </div>
+        </div>
+
+        <!-- Fee Breakdown -->
+        <div class="section-title" style="margin-bottom: 2rem;">Our Simple Fee Structure</div>
+        <div class="fee-grid">
+            <div class="fee-card">
+                <div class="fee-card-title">
+                    <span class="fee-card-icon">📋</span>
+                    Listing Fee
+                </div>
+                <div class="fee-amount">FREE</div>
+                <div class="fee-description">List unlimited items at no cost</div>
+                <div class="fee-details">
+                    <ul>
+                        <li>No upfront costs</li>
+                        <li>Unlimited active listings</li>
+                        <li>Free photos (up to 12 per item)</li>
+                        <li>No hidden fees</li>
+                        <li>Only pay when you sell</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fee-card">
+                <div class="fee-card-title">
+                    <span class="fee-card-icon">💰</span>
+                    Commission Fee
+                </div>
+                <div class="fee-amount">11.25%</div>
+                <div class="fee-description">Competitive commission on final sale price</div>
+                <div class="fee-details">
+                    <ul>
+                        <li>2% lower than eBay (13.25%)</li>
+                        <li>3.75% lower than Amazon (15%)</li>
+                        <li>No tiered pricing confusion</li>
+                        <li>Same rate for all collectibles</li>
+                        <li>Applied to item price only</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fee-card">
+                <div class="fee-card-title">
+                    <span class="fee-card-icon">💳</span>
+                    Payment Processing
+                </div>
+                <div class="fee-amount">2.35% + $0.30</div>
+                <div class="fee-description">Standard PayPal processing fee</div>
+                <div class="fee-details">
+                    <ul>
+                        <li>Industry-standard PayPal rate</li>
+                        <li>Secure payment processing</li>
+                        <li>Buyer & seller protection</li>
+                        <li>No additional charges</li>
+                        <li>Same as eBay's rate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fee Calculator -->
+        <div class="calculator">
+            <div class="section-title">Fee Calculator</div>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">See exactly how much you'll pay and how much you'll save</p>
+            
+            <div class="calculator-grid">
+                <div class="calculator-input">
+                    <div class="input-group">
+                        <label class="input-label">Sale Price ($)</label>
+                        <input type="number" class="input-field" id="salePrice" value="100" min="0" step="0.01" oninput="calculateFees()">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Shipping Cost ($)</label>
+                        <input type="number" class="input-field" id="shippingCost" value="10" min="0" step="0.01" oninput="calculateFees()">
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Note: Commission is on item price only, not shipping
+                        </p>
+                    </div>
+                </div>
+
+                <div class="calculator-results">
+                    <div class="result-row">
+                        <span class="result-label">Item Price</span>
+                        <span class="result-value" id="itemPrice">$100.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Commission (11.25%)</span>
+                        <span class="result-value" id="commission">$11.25</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Payment Processing</span>
+                        <span class="result-value" id="processing">$2.70</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Total Fees</span>
+                        <span class="result-value" id="totalFees">$13.95</span>
+                    </div>
+                    <div class="result-row" style="border-top: 2px solid var(--primary-gold); padding-top: 1.5rem; margin-top: 1rem;">
+                        <span class="result-label" style="font-weight: 700; color: var(--text-primary); font-size: 1.125rem;">You Receive</span>
+                        <span class="result-value" style="font-size: 2rem;" id="youReceive">$96.05</span>
+                    </div>
+                    
+                    <div class="result-highlight">
+                        <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">💳 Available Immediately</div>
+                        <div class="result-highlight-title" style="color: var(--success);">Money in Your PayPal</div>
+                        <div class="result-highlight-amount" style="color: var(--success);" id="paypalAmount">$96.05</div>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">Ready to withdraw or use right away</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Benefits -->
+        <div class="comparison-section">
+            <div class="section-title">Why Sellers Love Collectors Vault</div>
+            <div class="fee-grid">
+                <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--primary-gold);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">Collectibles-Only Focus</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">No competing with mass-market sellers. Your items get seen by serious collectors.</p>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--primary-gold);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">PayPal Protection</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">All sales protected by PayPal's Buyer and Seller Protection programs.</p>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--primary-gold);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">Seller Dashboard</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">Track sales, manage orders, and view performance metrics all in one place.</p>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--primary-gold);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌍</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">Global Marketplace</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">Reach collectors worldwide. Ship anywhere, get paid in your currency.</p>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--primary-gold);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">Fast Payouts</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">Receive your money quickly through PayPal. No lengthy holding periods.</p>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--primary-gold);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">Dedicated Support</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">Real humans ready to help. Email, chat, and phone support available.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Hidden Fees -->
+        <div class="info-box">
+            <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.25rem;">✓ No Hidden Fees</h3>
+            <ul style="margin: 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                <li style="margin-bottom: 0.5rem;">No monthly subscription required</li>
+                <li style="margin-bottom: 0.5rem;">No insertion fees</li>
+                <li style="margin-bottom: 0.5rem;">No category fees</li>
+                <li style="margin-bottom: 0.5rem;">No reserve price fees</li>
+                <li style="margin-bottom: 0.5rem;">No upgrade charges</li>
+                <li>What you see is what you pay</li>
+            </ul>
+        </div>
+
+        <!-- Payment Timeline -->
+        <div class="comparison-section">
+            <div class="section-title">When Do I Get Paid?</div>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.125rem;">
+                We know getting paid quickly is important. Here's exactly when you'll receive your money.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div style="background: var(--bg-elevated); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--success);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+                    <h3 style="color: var(--success); margin-bottom: 1rem; font-size: 1.25rem;">Instant to Your PayPal</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        As soon as the buyer pays, funds are immediately available in your PayPal account. No waiting periods!
+                    </p>
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 8px;">
+                        <div style="font-weight: 700; color: var(--success); margin-bottom: 0.5rem;">Payment Flow:</div>
+                        <ol style="margin: 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.5rem;">Buyer purchases your item</li>
+                            <li style="margin-bottom: 0.5rem;">PayPal processes payment instantly</li>
+                            <li style="margin-bottom: 0.5rem;">Money appears in your PayPal balance</li>
+                            <li>You can withdraw or use it right away</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--primary-gold);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+                    <h3 style="color: var(--primary-gold); margin-bottom: 1rem; font-size: 1.25rem;">Protected by PayPal</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        While you get paid instantly, you're still protected by PayPal's Seller Protection program when you follow best practices.
+                    </p>
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 1rem; border-radius: 8px;">
+                        <div style="font-weight: 700; color: var(--primary-gold); margin-bottom: 0.5rem;">Stay Protected:</div>
+                        <ul style="margin: 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.5rem;">Always use tracking on shipments</li>
+                            <li style="margin-bottom: 0.5rem;">Ship to PayPal-confirmed address</li>
+                            <li style="margin-bottom: 0.5rem;">Keep proof of shipment</li>
+                            <li>Respond to buyer messages promptly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-elevated); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent-blue);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">💳</div>
+                    <h3 style="color: var(--accent-blue); margin-bottom: 1rem; font-size: 1.25rem;">Withdraw Anytime</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        Transfer your PayPal balance to your bank account whenever you want. No minimum amounts required.
+                    </p>
+                    <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 8px;">
+                        <div style="font-weight: 700; color: var(--accent-blue); margin-bottom: 0.5rem;">Withdrawal Options:</div>
+                        <ul style="margin: 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.5rem;">Instant transfer (small fee)</li>
+                            <li style="margin-bottom: 0.5rem;">Standard transfer (1-3 days, free)</li>
+                            <li style="margin-bottom: 0.5rem;">Keep in PayPal for other purchases</li>
+                            <li>Request a PayPal debit card</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.25rem;">💡 No Payment Holds</h3>
+                <p style="margin: 0; color: var(--text-secondary);">
+                    Unlike some platforms that hold your money for days or weeks, we believe you should have access to your earnings immediately. 
+                    When a buyer pays, the money is yours. Ship the item with tracking, and you're fully protected by PayPal's Seller Protection.
+                </p>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">Ready to Start Saving?</h2>
+            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                Join thousands of collectors already saving with our lower fees
+            </p>
+            <a href="CreateAccount.htm" class="btn-primary">Start Selling Today</a>
+            <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9375rem;">
+                Free to list • Only pay when you sell • No monthly fees
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function calculateFees() {
+            const salePrice = parseFloat(document.getElementById('salePrice').value) || 0;
+            const shipping = parseFloat(document.getElementById('shippingCost').value) || 0;
+            
+            // Collectors Vault fees
+            const cvCommission = salePrice * 0.1125; // 11.25%
+            const cvProcessing = ((salePrice + shipping) * 0.0235) + 0.30;
+            const cvTotalFees = cvCommission + cvProcessing;
+            const cvReceive = (salePrice + shipping) - cvTotalFees;
+            
+            // Update display
+            document.getElementById('itemPrice').textContent = '$' + salePrice.toFixed(2);
+            document.getElementById('commission').textContent = '$' + cvCommission.toFixed(2);
+            document.getElementById('processing').textContent = '$' + cvProcessing.toFixed(2);
+            document.getElementById('totalFees').textContent = '$' + cvTotalFees.toFixed(2);
+            document.getElementById('youReceive').textContent = '$' + cvReceive.toFixed(2);
+            document.getElementById('paypalAmount').textContent = '$' + cvReceive.toFixed(2);
+        }
+        
+        // Calculate on page load
+        calculateFees();
+    </script>
+</body>
+</html>

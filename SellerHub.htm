@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Hub - Collectors Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gold: #d4af37; --bright-gold: #f4d03f; --accent-blue: #3b82f6;
+            --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+            --bg-primary: #000000; --bg-card: #111111; --bg-elevated: #1a1a1a;
+            --text-primary: #e5e7eb; --text-secondary: #9ca3af;
+            --border: #1f2937; --border-bright: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-primary);
+            color: var(--text-primary); line-height: 1.6; padding-top: 70px;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .header-content {
+            max-width: 1400px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; cursor: pointer;
+        }
+        .header-actions {
+            display: flex; gap: 1rem; align-items: center;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        
+        /* Top Stats */
+        .top-section {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+        }
+        .page-title {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-create-listing {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); border: none; padding: 0.875rem 2rem;
+            border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer;
+            transition: all 0.3s ease; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-create-listing:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem; transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            border-color: var(--primary-gold); transform: translateY(-2px);
+        }
+        .stat-label {
+            color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;
+            font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .stat-value {
+            font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 0.5rem;
+        }
+        .stat-change {
+            font-size: 0.875rem; display: flex; align-items: center; gap: 0.25rem;
+        }
+        .stat-change.positive { color: var(--success); }
+        .stat-change.negative { color: var(--error); }
+        
+        /* Tabs */
+        .tabs {
+            display: flex; gap: 0.5rem; border-bottom: 2px solid var(--border);
+            margin-bottom: 2rem; overflow-x: auto;
+        }
+        .tab {
+            padding: 1rem 1.5rem; background: transparent; border: none;
+            color: var(--text-secondary); font-weight: 600; font-size: 0.9375rem;
+            cursor: pointer; transition: all 0.3s ease; white-space: nowrap;
+            border-bottom: 3px solid transparent; margin-bottom: -2px;
+        }
+        .tab.active {
+            color: var(--primary-gold); border-bottom-color: var(--primary-gold);
+        }
+        .tab:hover:not(.active) { color: var(--text-primary); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary-gold);
+            margin-bottom: 1.5rem; display: flex; justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Chart */
+        .chart-container {
+            height: 300px; background: var(--bg-elevated); border-radius: 8px;
+            padding: 1rem; position: relative;
+        }
+        .chart-placeholder {
+            width: 100%; height: 100%; display: flex; align-items: center;
+            justify-content: center; color: var(--text-secondary);
+        }
+        
+        /* Quick Stats Grid */
+        .quick-stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem; margin-top: 1.5rem;
+        }
+        .quick-stat {
+            background: var(--bg-elevated); padding: 1rem; border-radius: 8px;
+            border-left: 3px solid var(--primary-gold);
+        }
+        .quick-stat-label { font-size: 0.875rem; color: var(--text-secondary); }
+        .quick-stat-value {
+            font-size: 1.5rem; font-weight: 700; color: var(--primary-gold);
+            margin-top: 0.25rem;
+        }
+        
+        /* Table */
+        .table-container { overflow-x: auto; }
+        table {
+            width: 100%; border-collapse: collapse;
+        }
+        th {
+            text-align: left; padding: 1rem; font-weight: 600;
+            color: var(--primary-gold); border-bottom: 2px solid var(--border);
+            font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        td {
+            padding: 1rem; border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        tr:hover { background: var(--bg-elevated); }
+        
+        .status-badge {
+            display: inline-block; padding: 0.375rem 0.75rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-pending { background: rgba(251, 191, 36, 0.2); color: var(--warning); }
+        .status-paid { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .status-shipped { background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+        .status-delivered { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .status-cancelled { background: rgba(239, 68, 68, 0.2); color: var(--error); }
+        
+        .btn-small {
+            padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            border: 1px solid var(--border-bright); background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+        .btn-small:hover {
+            border-color: var(--primary-gold); color: var(--primary-gold);
+        }
+        .btn-primary-small {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); border: none;
+        }
+        .btn-primary-small:hover {
+            transform: translateY(-1px); box-shadow: 0 4px 8px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Filter Bar */
+        .filter-bar {
+            display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-bar select, .filter-bar input {
+            padding: 0.625rem 1rem; border: 1px solid var(--border-bright);
+            border-radius: 6px; background: var(--bg-elevated); color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        .filter-bar select:focus, .filter-bar input:focus {
+            outline: none; border-color: var(--primary-gold);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center; padding: 4rem 2rem;
+        }
+        .empty-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+        .empty-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .empty-text { color: var(--text-secondary); margin-bottom: 1.5rem; }
+        
+        /* Status Dropdown */
+        .status-dropdown {
+            padding: 0.5rem 0.75rem; border-radius: 6px;
+            border: 1px solid var(--border-bright); background: var(--bg-elevated);
+            color: var(--text-primary); font-size: 0.875rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease; min-width: 150px;
+        }
+        .status-dropdown:hover {
+            border-color: var(--primary-gold);
+        }
+        .status-dropdown:focus {
+            outline: none; border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .status-dropdown:disabled {
+            opacity: 0.5; cursor: not-allowed;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); z-index: 1000; align-items: center;
+            justify-content: center; backdrop-filter: blur(8px);
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--bg-card); border: 1px solid var(--border-bright);
+            border-radius: 16px; padding: 2rem; max-width: 500px; width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+        }
+        .modal-title {
+            font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .close-modal {
+            background: transparent; border: none; font-size: 1.5rem;
+            cursor: pointer; color: var(--text-secondary); transition: color 0.3s ease;
+            width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+        }
+        .close-modal:hover { color: var(--primary-gold); }
+        .modal-body { margin-bottom: 1.5rem; }
+        .modal-label {
+            display: block; font-weight: 600; margin-bottom: 0.5rem;
+            color: var(--primary-gold); font-size: 0.9375rem;
+        }
+        .modal-input {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border-bright);
+            border-radius: 8px; background: var(--bg-elevated); color: var(--text-primary);
+            font-size: 0.9375rem; transition: all 0.3s ease;
+        }
+        .modal-input:focus {
+            outline: none; border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .modal-select {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border-bright);
+            border-radius: 8px; background: var(--bg-elevated); color: var(--text-primary);
+            font-size: 0.9375rem; margin-bottom: 1rem;
+        }
+        .modal-footer {
+            display: flex; gap: 1rem; justify-content: flex-end;
+        }
+        .btn-modal-cancel {
+            padding: 0.75rem 1.5rem; border-radius: 8px; border: 1px solid var(--border-bright);
+            background: var(--bg-elevated); color: var(--text-primary); font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-modal-cancel:hover { border-color: var(--primary-gold); color: var(--primary-gold); }
+        .btn-modal-confirm {
+            padding: 0.75rem 1.5rem; border-radius: 8px; border: none;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); font-weight: 700; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-modal-confirm:hover {
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+        .info-text-modal {
+            font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;
+        }
+        
+        /* Item Preview */
+        .item-preview {
+            display: flex; gap: 1rem; align-items: center;
+        }
+        .item-image {
+            width: 60px; height: 60px; border-radius: 8px;
+            background: var(--bg-elevated); display: flex; align-items: center;
+            justify-content: center; font-size: 2rem; flex-shrink: 0;
+        }
+        .item-info { flex: 1; }
+        .item-name {
+            font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;
+        }
+        .item-meta { font-size: 0.875rem; color: var(--text-secondary); }
+        
+        /* Performance Metrics */
+        .metrics-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem; margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: var(--bg-elevated); padding: 1.5rem; border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .metric-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .metric-title { font-size: 0.875rem; color: var(--text-secondary); }
+        .metric-icon { font-size: 1.5rem; }
+        .metric-value {
+            font-size: 2rem; font-weight: 700; color: var(--primary-gold);
+        }
+        .metric-trend {
+            font-size: 0.875rem; margin-top: 0.5rem; display: flex;
+            align-items: center; gap: 0.25rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .top-section { flex-direction: column; align-items: stretch; }
+            .btn-create-listing { width: 100%; justify-content: center; }
+            .page-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo" onclick="window.location.href='CollectorsVault_GoldTheme.htm'">
+                Collectors Vault
+            </div>
+            <div class="header-actions">
+                <button class="btn-create-listing" onclick="createListing()">
+                    ➕ Create Listing
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="top-section">
+            <h1 class="page-title">Seller Hub</h1>
+        </div>
+
+        <!-- Top Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Active Listings</div>
+                <div class="stat-value">24</div>
+                <div class="stat-change positive">↑ 3 this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Sales</div>
+                <div class="stat-value">$12,847</div>
+                <div class="stat-change positive">↑ $1,240 (10.7%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Items Sold</div>
+                <div class="stat-value">87</div>
+                <div class="stat-change positive">↑ 12 this month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Seller Rating</div>
+                <div class="stat-value">4.8 ⭐</div>
+                <div class="stat-change positive">32 reviews</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('overview')">📊 Overview</button>
+            <button class="tab" onclick="switchTab('orders')">📦 Orders</button>
+            <button class="tab" onclick="switchTab('listings')">📋 Listings</button>
+            <button class="tab" onclick="switchTab('performance')">📈 Performance</button>
+        </div>
+
+        <!-- OVERVIEW TAB -->
+        <div class="tab-content active" id="overview-content">
+            <div class="card">
+                <div class="card-title">
+                    Traffic Overview
+                    <select style="padding: 0.5rem; border-radius: 6px; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-bright);">
+                        <option>Last 7 days</option>
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                        <option>All time</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <div class="quick-stat-label">Total Visits</div>
+                        <div class="quick-stat-value">2,847</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-label">Unique Visitors</div>
+                        <div class="quick-stat-value">1,923</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-label">Click-Through Rate</div>
+                        <div class="quick-stat-value">8.4%</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-label">Conversion Rate</div>
+                        <div class="quick-stat-value">4.2%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Recent Activity</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Item</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2 hours ago</td>
+                                <td><span class="status-badge status-paid">Sale</span></td>
+                                <td>Pokémon Booster Pack - Sealed</td>
+                                <td style="color: var(--success); font-weight: 700;">+$45.00</td>
+                            </tr>
+                            <tr>
+                                <td>5 hours ago</td>
+                                <td><span class="status-badge status-shipped">Shipped</span></td>
+                                <td>LEGO Harry Potter Set</td>
+                                <td>$120.00</td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday</td>
+                                <td><span class="status-badge status-paid">Sale</span></td>
+                                <td>Funko Pop Chase Variant</td>
+                                <td style="color: var(--success); font-weight: 700;">+$89.00</td>
+                            </tr>
+                            <tr>
+                                <td>2 days ago</td>
+                                <td><span class="status-badge status-delivered">Delivered</span></td>
+                                <td>Vintage Comic Book #42</td>
+                                <td>$250.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Action Items <span style="background: var(--error); color: white; padding: 0.25rem 0.5rem; border-radius: 50px; font-size: 0.75rem;">3</span></div>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="background: var(--bg-elevated); padding: 1rem; border-radius: 8px; border-left: 3px solid var(--warning);">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem;">⚠️ 2 Orders Awaiting Shipment</div>
+                        <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.75rem;">Ship within 24 hours to maintain good seller rating</div>
+                        <button class="btn-primary-small" onclick="switchTab('orders')">View Orders</button>
+                    </div>
+                    <div style="background: var(--bg-elevated); padding: 1rem; border-radius: 8px; border-left: 3px solid var(--accent-blue);">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem;">💬 1 Message from Buyer</div>
+                        <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.75rem;">Respond quickly to maintain high customer satisfaction</div>
+                        <button class="btn-small">View Messages</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDERS TAB -->
+        <div class="tab-content" id="orders-content">
+            <div class="filter-bar">
+                <select id="orderFilter" onchange="filterOrders()">
+                    <option value="all">All Orders</option>
+                    <option value="pending">Pending Payment</option>
+                    <option value="paid">Ready to Ship</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                    <option value="returns">Returns</option>
+                </select>
+                <input type="text" placeholder="Search orders..." style="flex: 1; max-width: 300px;">
+            </div>
+
+            <div class="card">
+                <div class="card-title">Orders Awaiting Action <span style="background: var(--warning); color: var(--bg-primary); padding: 0.25rem 0.5rem; border-radius: 50px; font-size: 0.75rem;">2</span></div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Item</th>
+                                <th>Buyer</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#CV-2847</td>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">🎮</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Vintage Game Cartridge</div>
+                                            <div class="item-meta">SKU: VG-001</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>sarah_collector</td>
+                                <td>Feb 16, 2026</td>
+                                <td>
+                                    <select class="status-dropdown" onchange="updateOrderStatus('CV-2847', this.value)">
+                                        <option value="pending">Pending Payment</option>
+                                        <option value="paid" selected>Paid - Ready to Ship</option>
+                                        <option value="shipped">Shipped</option>
+                                        <option value="delivered">Delivered</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </td>
+                                <td style="font-weight: 700; color: var(--success);">$65.00</td>
+                                <td><button class="btn-primary-small" onclick="openTrackingModal('CV-2847')">Add Tracking</button></td>
+                            </tr>
+                            <tr>
+                                <td>#CV-2846</td>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">📚</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Comic Book Collection</div>
+                                            <div class="item-meta">SKU: CB-042</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>mike_comics</td>
+                                <td>Feb 16, 2026</td>
+                                <td>
+                                    <select class="status-dropdown" onchange="updateOrderStatus('CV-2846', this.value)">
+                                        <option value="pending">Pending Payment</option>
+                                        <option value="paid" selected>Paid - Ready to Ship</option>
+                                        <option value="shipped">Shipped</option>
+                                        <option value="delivered">Delivered</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </td>
+                                <td style="font-weight: 700; color: var(--success);">$120.00</td>
+                                <td><button class="btn-primary-small" onclick="openTrackingModal('CV-2846')">Add Tracking</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Recent Orders</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Item</th>
+                                <th>Buyer</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Tracking</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#CV-2845</td>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">⚡</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Pokémon Booster Pack</div>
+                                            <div class="item-meta">SKU: PK-089</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>pokemon_master</td>
+                                <td>Feb 15, 2026</td>
+                                <td>
+                                    <select class="status-dropdown" onchange="updateOrderStatus('CV-2845', this.value)">
+                                        <option value="pending">Pending Payment</option>
+                                        <option value="paid">Paid - Ready to Ship</option>
+                                        <option value="shipped" selected>Shipped</option>
+                                        <option value="delivered">Delivered</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                                        AUS1234567890
+                                        <button class="btn-small" style="margin-top: 0.25rem;" onclick="viewTracking('AUS1234567890')">Track</button>
+                                    </div>
+                                </td>
+                                <td>$45.00</td>
+                                <td><button class="btn-small" onclick="viewOrder('CV-2845')">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#CV-2844</td>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">🧱</div>
+                                        <div class="item-info">
+                                            <div class="item-name">LEGO Star Wars Set</div>
+                                            <div class="item-meta">SKU: LG-075</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>lego_fan_87</td>
+                                <td>Feb 14, 2026</td>
+                                <td>
+                                    <select class="status-dropdown" onchange="updateOrderStatus('CV-2844', this.value)">
+                                        <option value="pending">Pending Payment</option>
+                                        <option value="paid">Paid - Ready to Ship</option>
+                                        <option value="shipped">Shipped</option>
+                                        <option value="delivered" selected>Delivered</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                                        AUS9876543210
+                                        <div style="color: var(--success); margin-top: 0.25rem;">✓ Delivered Feb 16</div>
+                                    </div>
+                                </td>
+                                <td>$189.00</td>
+                                <td><button class="btn-small" onclick="viewOrder('CV-2844')">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#CV-2840</td>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">🎭</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Funko Pop Exclusive</div>
+                                            <div class="item-meta">SKU: FP-023</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>funko_lover</td>
+                                <td>Feb 13, 2026</td>
+                                <td>
+                                    <select class="status-dropdown" onchange="updateOrderStatus('CV-2840', this.value)" disabled>
+                                        <option value="cancelled" selected>Cancelled</option>
+                                    </select>
+                                </td>
+                                <td style="color: var(--text-secondary); font-size: 0.875rem;">N/A</td>
+                                <td>$0.00</td>
+                                <td><button class="btn-small" onclick="viewOrder('CV-2840')">Details</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Returns & Cancellations</div>
+                <div class="empty-state">
+                    <div class="empty-icon">✅</div>
+                    <div class="empty-title">No Returns or Cancellations</div>
+                    <div class="empty-text">You're doing great! Keep up the excellent service.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTINGS TAB -->
+        <div class="tab-content" id="listings-content">
+            <div class="filter-bar">
+                <select>
+                    <option>All Listings (24)</option>
+                    <option>Active (24)</option>
+                    <option>Sold (87)</option>
+                    <option>Draft (3)</option>
+                    <option>Ended (12)</option>
+                </select>
+                <select>
+                    <option>Sort: Recent</option>
+                    <option>Sort: Price High to Low</option>
+                    <option>Sort: Price Low to High</option>
+                    <option>Sort: Most Views</option>
+                    <option>Sort: Most Watchers</option>
+                </select>
+                <input type="text" placeholder="Search listings..." style="flex: 1; max-width: 300px;">
+            </div>
+
+            <div class="card">
+                <div class="card-title">Active Listings (24)</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Views</th>
+                                <th>Watchers</th>
+                                <th>Postage</th>
+                                <th>Listed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">⚡</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Charizard PSA 9 First Edition</div>
+                                            <div class="item-meta">Pokémon • Mint Condition</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="font-weight: 700; color: var(--primary-gold);">$2,450</td>
+                                <td>847 👁️</td>
+                                <td>23 ⭐</td>
+                                <td>$12.00</td>
+                                <td>5 days ago</td>
+                                <td>
+                                    <button class="btn-small" onclick="editListing()">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">🧱</div>
+                                        <div class="item-info">
+                                            <div class="item-name">LEGO Millennium Falcon UCS</div>
+                                            <div class="item-meta">LEGO • Sealed NIB</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="font-weight: 700; color: var(--primary-gold);">$899</td>
+                                <td>1,234 👁️</td>
+                                <td>45 ⭐</td>
+                                <td>$18.00</td>
+                                <td>2 weeks ago</td>
+                                <td>
+                                    <button class="btn-small" onclick="editListing()">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">🎭</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Funko Pop Vaulted Chase</div>
+                                            <div class="item-meta">Funko • Rare Chase Variant</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="font-weight: 700; color: var(--primary-gold);">$199</td>
+                                <td>456 👁️</td>
+                                <td>12 ⭐</td>
+                                <td>$8.00</td>
+                                <td>1 week ago</td>
+                                <td>
+                                    <button class="btn-small" onclick="editListing()">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">📚</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Amazing Spider-Man #300 CGC 9.4</div>
+                                            <div class="item-meta">Comics • First Venom Appearance</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="font-weight: 700; color: var(--primary-gold);">$675</td>
+                                <td>623 👁️</td>
+                                <td>18 ⭐</td>
+                                <td>$10.00</td>
+                                <td>3 days ago</td>
+                                <td>
+                                    <button class="btn-small" onclick="editListing()">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-preview">
+                                        <div class="item-image">🧩</div>
+                                        <div class="item-info">
+                                            <div class="item-name">Ravensburger 5000pc Puzzle</div>
+                                            <div class="item-meta">Puzzles • Complete, Excellent Condition</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="font-weight: 700; color: var(--primary-gold);">$85</td>
+                                <td>189 👁️</td>
+                                <td>7 ⭐</td>
+                                <td>$15.00</td>
+                                <td>4 days ago</td>
+                                <td>
+                                    <button class="btn-small" onclick="editListing()">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERFORMANCE TAB -->
+        <div class="tab-content" id="performance-content">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-title">Average Sale Price</div>
+                            <div class="metric-value">$147</div>
+                            <div class="metric-trend" style="color: var(--success);">
+                                ↑ 12% vs last month
+                            </div>
+                        </div>
+                        <div class="metric-icon">💰</div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-title">Response Time</div>
+                            <div class="metric-value">2.4h</div>
+                            <div class="metric-trend" style="color: var(--success);">
+                                ↓ 30 mins faster
+                            </div>
+                        </div>
+                        <div class="metric-icon">⚡</div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-title">Ship Time</div>
+                            <div class="metric-value">1.2 days</div>
+                            <div class="metric-trend" style="color: var(--success);">
+                                Excellent performance
+                            </div>
+                        </div>
+                        <div class="metric-icon">📦</div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-title">Dispute Rate</div>
+                            <div class="metric-value">0.0%</div>
+                            <div class="metric-trend" style="color: var(--success);">
+                                Perfect record!
+                            </div>
+                        </div>
+                        <div class="metric-icon">✅</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Sales Performance</div>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Category Breakdown</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Items Sold</th>
+                                <th>Revenue</th>
+                                <th>Avg Price</th>
+                                <th>% of Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>⚡ Pokémon</td>
+                                <td>32</td>
+                                <td style="color: var(--success); font-weight: 700;">$4,280</td>
+                                <td>$134</td>
+                                <td>33.3%</td>
+                            </tr>
+                            <tr>
+                                <td>🧱 LEGO</td>
+                                <td>24</td>
+                                <td style="color: var(--success); font-weight: 700;">$3,560</td>
+                                <td>$148</td>
+                                <td>27.7%</td>
+                            </tr>
+                            <tr>
+                                <td>📚 Comics/Books</td>
+                                <td>18</td>
+                                <td style="color: var(--success); font-weight: 700;">$2,890</td>
+                                <td>$161</td>
+                                <td>22.5%</td>
+                            </tr>
+                            <tr>
+                                <td>🎭 Funko Pops</td>
+                                <td>13</td>
+                                <td style="color: var(--success); font-weight: 700;">$2,117</td>
+                                <td>$163</td>
+                                <td>16.5%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Seller Health Score</div>
+                <div style="background: var(--bg-elevated); padding: 2rem; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">98</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--success); margin-bottom: 0.5rem;">Excellent</div>
+                    <div style="color: var(--text-secondary);">You're in the top 5% of sellers!</div>
+                    
+                    <div class="quick-stats" style="margin-top: 2rem;">
+                        <div class="quick-stat">
+                            <div class="quick-stat-label">Positive Feedback</div>
+                            <div class="quick-stat-value" style="color: var(--success);">98%</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="quick-stat-label">On-Time Shipment</div>
+                            <div class="quick-stat-value" style="color: var(--success);">100%</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="quick-stat-label">Item as Described</div>
+                            <div class="quick-stat-value" style="color: var(--success);">97%</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="quick-stat-label">Communication</div>
+                            <div class="quick-stat-value" style="color: var(--success);">99%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tracking Modal -->
+    <div class="modal" id="trackingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Tracking Number</h2>
+                <button class="close-modal" onclick="closeTrackingModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: var(--bg-elevated); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 3px solid var(--accent-blue);">
+                    <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">Order #<span id="modalOrderNumber"></span></div>
+                    <div style="color: var(--text-secondary); font-size: 0.875rem;" id="modalItemName"></div>
+                </div>
+                
+                <label class="modal-label">Carrier</label>
+                <select class="modal-select" id="carrierSelect">
+                    <option value="">Select carrier...</option>
+                    <option value="auspost">Australia Post</option>
+                    <option value="startrack">StarTrack</option>
+                    <option value="fastway">Fastway / Aramex</option>
+                    <option value="dhl">DHL Express</option>
+                    <option value="fedex">FedEx</option>
+                    <option value="tnt">TNT</option>
+                    <option value="ups">UPS</option>
+                    <option value="other">Other</option>
+                </select>
+                
+                <label class="modal-label">Tracking Number</label>
+                <input type="text" class="modal-input" id="trackingInput" placeholder="Enter tracking number">
+                <p class="info-text-modal">The tracking number will be automatically sent to the buyer via email</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" onclick="closeTrackingModal()">Cancel</button>
+                <button class="btn-modal-confirm" onclick="submitTracking()">Add Tracking & Mark as Shipped</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let currentOrderId = '';
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + '-content').classList.add('active');
+        }
+
+        function createListing() {
+            alert('Create Listing modal would open here');
+        }
+
+        function editListing() {
+            alert('Edit Listing modal would open here');
+        }
+
+        function filterOrders() {
+            alert('Filter orders by: ' + document.getElementById('orderFilter').value);
+        }
+
+        function updateOrderStatus(orderId, status) {
+            // In production, this would make an API call to update the order status
+            console.log('Updating order ' + orderId + ' to status: ' + status);
+            
+            // Show confirmation
+            const statusText = status.charAt(0).toUpperCase() + status.slice(1);
+            alert('Order #' + orderId + ' status updated to: ' + statusText);
+            
+            // If changed to shipped, could auto-prompt for tracking if not already added
+            if (status === 'shipped') {
+                const hasTracking = confirm('Would you like to add tracking information for this order?');
+                if (hasTracking) {
+                    openTrackingModal(orderId);
+                }
+            }
+        }
+
+        function openTrackingModal(orderId) {
+            currentOrderId = orderId;
+            document.getElementById('modalOrderNumber').textContent = orderId;
+            
+            // In production, fetch order details from API
+            // For now, show sample item name
+            const itemNames = {
+                'CV-2847': 'Vintage Game Cartridge',
+                'CV-2846': 'Comic Book Collection'
+            };
+            document.getElementById('modalItemName').textContent = itemNames[orderId] || 'Order Item';
+            
+            document.getElementById('trackingModal').classList.add('active');
+            document.getElementById('trackingInput').value = '';
+            document.getElementById('carrierSelect').value = '';
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('trackingModal').classList.remove('active');
+        }
+
+        function submitTracking() {
+            const carrier = document.getElementById('carrierSelect').value;
+            const tracking = document.getElementById('trackingInput').value.trim();
+            
+            if (!carrier) {
+                alert('Please select a carrier');
+                return;
+            }
+            
+            if (!tracking) {
+                alert('Please enter a tracking number');
+                return;
+            }
+            
+            // In production, this would make an API call to save tracking info
+            console.log('Adding tracking for order ' + currentOrderId);
+            console.log('Carrier: ' + carrier);
+            console.log('Tracking: ' + tracking);
+            
+            // Close modal and show success
+            closeTrackingModal();
+            alert('✅ Tracking added successfully!\n\nOrder #' + currentOrderId + ' has been marked as shipped.\nThe buyer will receive an email with tracking information.');
+            
+            // In production, refresh the orders table to show updated status
+        }
+
+        function viewTracking(trackingNumber) {
+            alert('View tracking details for: ' + trackingNumber + '\n\nThis would open carrier tracking page.');
+        }
+
+        function viewOrder(orderId) {
+            alert('View full order details for: #' + orderId);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('trackingModal')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTrackingModal();
+            }
+        });
+
+        // Traffic Chart
+        const trafficCtx = document.getElementById('trafficChart');
+        if (trafficCtx) {
+            new Chart(trafficCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Visits',
+                        data: [320, 450, 380, 520, 490, 680, 720],
+                        borderColor: '#d4af37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111111',
+                            titleColor: '#d4af37',
+                            bodyColor: '#e5e7eb',
+                            borderColor: '#374151',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#1f2937' },
+                            ticks: { color: '#9ca3af' }
+                        },
+                        x: {
+                            grid: { color: '#1f2937' },
+                            ticks: { color: '#9ca3af' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Sales Chart
+        const salesCtx = document.getElementById('salesChart');
+        if (salesCtx) {
+            new Chart(salesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Sales ($)',
+                        data: [1200, 1900, 1500, 2100, 1800, 2400],
+                        backgroundColor: 'rgba(212, 175, 55, 0.8)',
+                        borderColor: '#d4af37',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111111',
+                            titleColor: '#d4af37',
+                            bodyColor: '#e5e7eb',
+                            borderColor: '#374151',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#1f2937' },
+                            ticks: { color: '#9ca3af', callback: value => '$' + value }
+                        },
+                        x: {
+                            grid: { color: '#1f2937' },
+                            ticks: { color: '#9ca3af' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

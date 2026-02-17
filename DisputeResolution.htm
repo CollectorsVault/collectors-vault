@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispute Resolution - Collectors Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gold: #d4af37; --bright-gold: #f4d03f; --accent-blue: #3b82f6;
+            --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+            --bg-primary: #000000; --bg-card: #111111; --bg-elevated: #1a1a1a;
+            --text-primary: #e5e7eb; --text-secondary: #9ca3af;
+            --border: #1f2937; --border-bright: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-primary);
+            color: var(--text-primary); line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--bg-elevated); color: var(--primary-gold);
+            border: 1px solid var(--border-bright); padding: 0.75rem 1.5rem;
+            border-radius: 8px; font-weight: 500; cursor: pointer;
+            transition: all 0.3s ease; margin-bottom: 2rem; text-decoration: none;
+        }
+        .back-btn:hover {
+            background: var(--bg-card); border-color: var(--primary-gold); transform: translateY(-2px);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 800;
+            margin-bottom: 1rem; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .subtitle { color: var(--text-secondary); font-size: 1.125rem; margin-bottom: 3rem; }
+        .content-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        h2:first-child { margin-top: 0; }
+        h3 {
+            font-size: 1.25rem; font-weight: 600; color: var(--primary-gold);
+            margin-top: 1.5rem; margin-bottom: 0.75rem;
+        }
+        p { margin-bottom: 1rem; color: var(--text-secondary); line-height: 1.8; }
+        strong { color: var(--text-primary); font-weight: 600; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.75rem; color: var(--text-secondary); line-height: 1.8; }
+        .info-box, .warning-box, .success-box {
+            border-radius: 8px; padding: 1.5rem; margin: 2rem 0; border-left: 4px solid;
+        }
+        .info-box { background: rgba(59, 130, 246, 0.1); border-color: var(--accent-blue); }
+        .warning-box { background: rgba(212, 175, 55, 0.1); border-color: var(--primary-gold); }
+        .success-box { background: rgba(16, 185, 129, 0.1); border-color: var(--success); }
+        .timeline {
+            position: relative; padding-left: 2rem; margin: 2rem 0;
+        }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(180deg, var(--primary-gold), var(--bright-gold));
+        }
+        .timeline-step {
+            position: relative; margin-bottom: 2rem; padding-left: 1.5rem;
+        }
+        .timeline-step::before {
+            content: ''; position: absolute; left: -2.375rem; top: 0.25rem;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            border: 3px solid var(--bg-card);
+        }
+        .timeline-step h4 {
+            color: var(--primary-gold); font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .btn-primary {
+            display: inline-block; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); border: none; padding: 1rem 2rem;
+            border-radius: 8px; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+            margin-top: 1rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        .faq-item {
+            background: var(--bg-elevated); border-radius: 8px; padding: 1.5rem;
+            margin-bottom: 1rem; cursor: pointer; transition: all 0.3s ease;
+        }
+        .faq-item:hover { background: var(--bg-card); }
+        .faq-question {
+            font-weight: 600; color: var(--primary-gold); margin-bottom: 0.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-answer { color: var(--text-secondary); line-height: 1.8; display: none; }
+        .faq-item.active .faq-answer { display: block; }
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin-top: 2rem;
+        }
+        .contact-card {
+            background: var(--bg-elevated); border: 1px solid var(--border-bright);
+            border-radius: 8px; padding: 1.5rem; text-align: center;
+        }
+        .contact-icon {
+            font-size: 2.5rem; margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .content-card { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="CollectorsVault_GoldTheme.htm" class="back-btn">← Back to Home</a>
+        
+        <h1>Dispute Resolution</h1>
+        <p class="subtitle">Fair and transparent resolution for buyers and sellers</p>
+
+        <div class="content-card">
+            <div class="success-box">
+                <p><strong>🛡️ Protected by PayPal:</strong> All transactions on Collectors Vault are processed through PayPal, giving you automatic access to PayPal's Buyer Protection and Seller Protection programs.</p>
+            </div>
+
+            <h2>Our Commitment to Fair Resolution</h2>
+            <p>At Collectors Vault, we're committed to creating a safe marketplace where both buyers and sellers are treated fairly. Our dispute resolution process is designed to be transparent, quick, and equitable.</p>
+
+            <h2>Payment Protection</h2>
+            <h3>PayPal Protection Programs</h3>
+            <p>Every transaction on Collectors Vault is protected by PayPal's comprehensive protection programs:</p>
+
+            <div class="info-box">
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">PayPal Buyer Protection</h4>
+                <p><strong>Buyers are covered if:</strong></p>
+                <ul>
+                    <li>Item doesn't arrive</li>
+                    <li>Item is significantly different from the listing description</li>
+                    <li>Item is counterfeit or unauthorized</li>
+                    <li>Item is damaged during shipping (if not disclosed)</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Coverage:</strong> Full purchase price plus original shipping costs</p>
+            </div>
+
+            <div class="info-box">
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">PayPal Seller Protection</h4>
+                <p><strong>Sellers are covered against:</strong></p>
+                <ul>
+                    <li>False "item not received" claims (when tracking shows delivery)</li>
+                    <li>Unauthorized payment claims</li>
+                    <li>Chargebacks on eligible transactions</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Requirements:</strong> Must provide tracking information and ship to PayPal-confirmed address</p>
+            </div>
+
+            <h2>When to Open a Dispute</h2>
+            <h3>Common Dispute Reasons</h3>
+            <ul>
+                <li><strong>Item Not Received:</strong> Item hasn't arrived and tracking shows no delivery</li>
+                <li><strong>Item Not As Described:</strong> Condition, authenticity, or features don't match listing</li>
+                <li><strong>Damaged in Transit:</strong> Item arrived broken (not disclosed in listing)</li>
+                <li><strong>Wrong Item Sent:</strong> Received completely different item</li>
+                <li><strong>Counterfeit Item:</strong> Item is fake or unauthorized reproduction</li>
+                <li><strong>Missing Components:</strong> Item incomplete (not disclosed in listing)</li>
+            </ul>
+
+            <h2>Dispute Resolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-step">
+                    <h4>Step 1: Contact Seller (First 48 Hours)</h4>
+                    <p>Try to resolve directly with the seller through Collectors Vault messaging. Most issues are resolved quickly through direct communication.</p>
+                </div>
+
+                <div class="timeline-step">
+                    <h4>Step 2: Open Dispute (Within 180 Days)</h4>
+                    <p>If seller doesn't respond or you can't reach agreement, open a dispute through your PayPal account. You have 180 days from purchase to open a dispute.</p>
+                </div>
+
+                <div class="timeline-step">
+                    <h4>Step 3: Provide Evidence (Within 20 Days)</h4>
+                    <p>Submit evidence to support your claim:</p>
+                    <ul>
+                        <li>Photos of received item vs. listing photos</li>
+                        <li>Screenshots of conversations</li>
+                        <li>Tracking information</li>
+                        <li>Expert authentication reports (if applicable)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-step">
+                    <h4>Step 4: Seller Response (3-5 Days)</h4>
+                    <p>Seller has the opportunity to respond with their evidence:</p>
+                    <ul>
+                        <li>Proof of shipment</li>
+                        <li>Photos of item before shipping</li>
+                        <li>Listing description evidence</li>
+                        <li>Communication records</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-step">
+                    <h4>Step 5: PayPal Review & Decision (Up to 10 Days)</h4>
+                    <p>PayPal reviews all evidence and makes a fair decision. If additional Collectors Vault mediation is needed, we'll step in.</p>
+                </div>
+
+                <div class="timeline-step">
+                    <h4>Step 6: Resolution</h4>
+                    <p><strong>Possible outcomes:</strong></p>
+                    <ul>
+                        <li>Full refund to buyer (buyer may need to return item)</li>
+                        <li>Partial refund (if item has some value despite issues)</li>
+                        <li>Dispute closed in seller's favor</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Business Sellers vs. Private Sellers</h2>
+            
+            <div class="warning-box">
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">⚖️ Important Legal Distinction</h4>
+                <p><strong>Business Sellers:</strong> Under Australian Consumer Law, business sellers can be held liable for refunds, repairs, or replacements if items are faulty or don't match descriptions. Consumer guarantees cannot be excluded.</p>
+                <p style="margin-top: 1rem;"><strong>Private Sellers:</strong> Different rules apply to private individuals selling personal collections. Most consumer guarantees don't apply to private sales (except clear title and no undisclosed security interests).</p>
+                <p style="margin-top: 1rem;">All sellers are clearly marked as "Business" or "Private" on their profiles to help you understand your rights.</p>
+            </div>
+
+            <h2>Evidence Requirements</h2>
+            
+            <h3>For Buyers Opening Disputes</h3>
+            <p><strong>Item Not Received:</strong></p>
+            <ul>
+                <li>Order confirmation</li>
+                <li>Tracking number (if provided)</li>
+                <li>Communication with seller</li>
+            </ul>
+
+            <p><strong>Item Not As Described:</strong></p>
+            <ul>
+                <li>Clear photos of received item from multiple angles</li>
+                <li>Screenshots of original listing (save these!)</li>
+                <li>Photos highlighting discrepancies</li>
+                <li>Unboxing video (highly recommended for high-value items)</li>
+            </ul>
+
+            <p><strong>Counterfeit Items:</strong></p>
+            <ul>
+                <li>Professional authentication report (required for claims over $200)</li>
+                <li>Comparison photos vs. authentic items</li>
+                <li>Expert opinion or certification</li>
+            </ul>
+
+            <h3>For Sellers Defending Disputes</h3>
+            <p><strong>Proof of Accurate Description:</strong></p>
+            <ul>
+                <li>Original listing screenshots showing all photos and description</li>
+                <li>Photos of item before packaging</li>
+                <li>Photos of packaging process (video recommended)</li>
+                <li>Weight of packaged item</li>
+            </ul>
+
+            <p><strong>Proof of Delivery:</strong></p>
+            <ul>
+                <li>Valid tracking number showing delivery</li>
+                <li>Signature confirmation (required for items over $500)</li>
+                <li>Photos of shipping label</li>
+                <li>Receipt from carrier</li>
+            </ul>
+
+            <h2>Best Practices to Avoid Disputes</h2>
+            
+            <h3>For Sellers</h3>
+            <ul>
+                <li>✅ Use accurate, detailed descriptions</li>
+                <li>✅ Take multiple clear photos from all angles</li>
+                <li>✅ Photograph any flaws or damage</li>
+                <li>✅ Always use tracking (required on all items)</li>
+                <li>✅ Package items securely</li>
+                <li>✅ Respond to buyer questions within 24 hours</li>
+                <li>✅ Keep all packaging materials until buyer confirms receipt</li>
+            </ul>
+
+            <h3>For Buyers</h3>
+            <ul>
+                <li>✅ Read full listing description carefully</li>
+                <li>✅ Check seller ratings and reviews</li>
+                <li>✅ Ask questions before purchasing</li>
+                <li>✅ Save listing screenshots</li>
+                <li>✅ Record unboxing video for high-value items</li>
+                <li>✅ Inspect item immediately upon receipt</li>
+                <li>✅ Contact seller first before opening dispute</li>
+            </ul>
+
+            <h2>Collectors Vault's Role</h2>
+            <p>While PayPal handles the payment dispute process, Collectors Vault provides additional support:</p>
+
+            <ul>
+                <li><strong>Mediation:</strong> We can mediate between buyers and sellers before escalating to PayPal</li>
+                <li><strong>Evidence Review:</strong> We review listing accuracy and communication records</li>
+                <li><strong>Account Actions:</strong> Repeated disputes may result in seller warnings, restrictions, or account suspension</li>
+                <li><strong>Pattern Detection:</strong> We monitor for fraudulent behavior and repeat offenders</li>
+                <li><strong>Education:</strong> We provide resources to help both parties avoid disputes</li>
+            </ul>
+
+            <h2>Consequences of Disputes</h2>
+            
+            <div class="warning-box">
+                <p><strong>For Sellers:</strong></p>
+                <ul>
+                    <li>1st dispute lost: Warning and seller education</li>
+                    <li>2nd dispute lost (within 6 months): Account review and possible selling restrictions</li>
+                    <li>3rd dispute lost (within 6 months): Account suspension or termination</li>
+                    <li>Fraud detected: Immediate permanent ban and reporting to authorities</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>For Buyers:</strong></p>
+                <ul>
+                    <li>False claims or buyer fraud: Account suspension or termination</li>
+                    <li>Excessive disputes: Account flagged for review</li>
+                    <li>Failure to return items: Negative impact on future disputes</li>
+                </ul>
+            </div>
+
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How long do I have to open a dispute? 
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    You have 180 days from the date of purchase to open a PayPal dispute. However, we recommend opening disputes as soon as you identify an issue to ensure the best outcome.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do I have to return the item for a refund?
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    In most "item not as described" cases, yes. PayPal typically requires buyers to return items to sellers to receive a full refund. You'll receive return shipping costs if the dispute is decided in your favor. For counterfeit items, PayPal may not require return.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What if the seller won't respond?
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    If a seller doesn't respond to your messages within 48 hours, or doesn't respond to a PayPal dispute, the case is typically decided in the buyer's favor. Sellers are required to respond to all communications.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I get a partial refund?
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! If an item has issues but still has value, you can negotiate a partial refund with the seller. Both parties must agree to the amount. This often resolves disputes faster than full returns.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What if I change my mind about a purchase?
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    "Buyer's remorse" or changing your mind is not a valid reason for a PayPal dispute. However, sellers may accept returns - check the seller's return policy. Private sellers are not required to accept returns for change of mind.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How long does the dispute process take?
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    Most disputes are resolved within 10-14 days, but complex cases can take up to 30 days. Providing clear evidence quickly speeds up the process.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What if I'm not happy with PayPal's decision?
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">
+                    PayPal decisions are generally final, but you can appeal if you have new evidence. You can also contact Collectors Vault support for additional review. For Australian buyers, you can also contact the ACCC or your state's fair trading office.
+                </div>
+            </div>
+
+            <h2>Need Help?</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem;">Email Support</h4>
+                    <p>disputes@collectorsvault.com</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">Response within 24 hours</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem;">Live Chat</h4>
+                    <p>Available 9am-5pm AEST</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">Monday - Friday</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem;">Phone Support</h4>
+                    <p>1800 COLLECT</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">For urgent disputes</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <p><strong>External Resources:</strong></p>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>PayPal Resolution Center:</strong> <a href="#" style="color: var(--primary-gold);">paypal.com/disputes</a></li>
+                    <li><strong>ACCC (Australian Competition & Consumer Commission):</strong> 1300 302 502</li>
+                    <li><strong>NSW Fair Trading:</strong> 13 32 20</li>
+                    <li><strong>Consumer Affairs Victoria:</strong> 1300 558 181</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

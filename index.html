@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collectors Vault - Global Collectibles Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #d4af37;
+            --bright-gold: #f4d03f;
+            --accent-bronze: #cd7f32;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #a78bfa;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #111111;
+            --bg-elevated: #1a1a1a;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --text-white: #ffffff;
+            --text-gold: #d4af37;
+            --border: #1f2937;
+            --border-bright: #374151;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9375rem;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: var(--bg-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .search-bar button:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary);
+            border-radius: 10px;
+            min-width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0 6px;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-logo {
+            width: 255px;
+            height: 255px;
+            margin: 0 auto 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold), var(--accent-bronze));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 4rem 0;
+            background: var(--bg-primary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-grid {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .category-pill {
+            background: var(--bg-card);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-bright);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .category-pill:hover,
+        .category-pill.active {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.2);
+            border-color: var(--primary-gold);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 240px;
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-badge.hot {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .product-badge.new {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .product-badge.rare {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-gold);
+        }
+
+        .product-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .add-to-cart.added {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-bright);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            line-height: 1;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-gold);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-gold);
+            font-size: 0.9375rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9375rem;
+            transition: all 0.3s ease;
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary);
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9375rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom a {
+            color: var(--primary-gold);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        /* Policy Pages */
+        .policy-page {
+            display: none;
+            padding: 4rem 0;
+        }
+
+        .policy-page.active {
+            display: block;
+        }
+
+        .policy-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .policy-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .policy-content h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 3rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .policy-content h3 {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--accent-blue);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .policy-content p {
+            margin-bottom: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .policy-content ul,
+        .policy-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .policy-content li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .policy-content strong {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-elevated);
+            color: var(--primary-gold);
+            border: 1px solid var(--border-bright);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--bg-card);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .info-box,
+        .warning-box,
+        .success-box {
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid;
+        }
+
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .warning-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-gold);
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+        }
+
+        .home-content {
+            display: block;
+        }
+
+        .home-content.hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .search-bar {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .policy-content {
+                padding: 2rem 1.5rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo" onclick="showHome()">
+                    <img src="collectors_vault_logo.png" alt="Logo" class="logo-image">
+   <span class="logo-text">Collectors Vault</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search collectibles...">
+                    <button>Search</button>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showHome()">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#" onclick="showAcceptableItems()">What We Sell</a></li>
+                    <li><a href="#" onclick="showTerms()">Terms & Conditions</a></li>
+                </ul>
+                <div class="user-actions">
+                    <button class="icon-btn" onclick="openModal('login')" title="Login">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" onclick="openModal('sell')" title="Sell Item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" title="Shopping Cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Content -->
+    <div class="home-content">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <img src="collectors_vault_logo.png" alt="Collectors Vault" class="hero-logo">
+   <h1>Premium Global Collectibles Marketplace</h1>
+                    <p>Buy and sell new and vintage authenticated collectibles worldwide. Books, LEGO, Pokémon, puzzles, figurines, and rare treasures from collectors around the globe.</p>
+                    <button class="btn-primary" onclick="openModal('sell')">Start Selling</button>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Global Collectors</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">200K+</span>
+                            <span class="stat-label">Items Listed</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">99%</span>
+                            <span class="stat-label">Satisfaction Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Browse Categories</h2>
+                    <p>Discover new and vintage authenticated collectibles from around the world</p>
+                </div>
+
+                <div class="category-grid">
+                    <button class="category-pill active" onclick="filterCategory('all')">All Items</button>
+                    <button class="category-pill" onclick="filterCategory('books')">Books</button>
+                    <button class="category-pill" onclick="filterCategory('lego')">LEGO Sets</button>
+                    <button class="category-pill" onclick="filterCategory('pokemon')">Pokémon</button>
+                    <button class="category-pill" onclick="filterCategory('puzzles')">Puzzles</button>
+                    <button class="category-pill" onclick="filterCategory('figures')">Figurines</button>
+                    <button class="category-pill" onclick="filterCategory('funko')">Funko Pops</button>
+                    <button class="category-pill" onclick="filterCategory('disney')">Disney</button>
+                    <button class="category-pill" onclick="filterCategory('cards')">Trading Cards</button>
+                    <button class="category-pill" onclick="filterCategory('other')">Other Collectibles</button>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card" data-category="lego">
+                        <div class="product-image">
+                            🧱
+                            <span class="product-badge hot">Popular</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>LEGO Star Wars Millennium Falcon</h3>
+                            <p>Retired set, complete with original box and instructions. Mint condition.</p>
+                            <div class="product-footer">
+                                <span class="price">$899</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="pokemon">
+                        <div class="product-image">
+                            ⚡
+                            <span class="product-badge rare">Rare</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Charizard 1st Edition Holo</h3>
+                            <p>PSA 9 graded first edition holographic Charizard from Base Set.</p>
+                            <div class="product-footer">
+                                <span class="price">$2,450</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="puzzles">
+                        <div class="product-image">
+                            🧩
+                            <span class="product-badge new">New</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Ravensburger 3000pc Puzzle</h3>
+                            <p>Premium quality jigsaw puzzle, sealed in original packaging.</p>
+                            <div class="product-footer">
+                                <span class="price">$45</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="funko">
+                        <div class="product-image">
+                            🎭
+                            <span class="product-badge rare">Rare</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Funko Pop Chase Variant</h3>
+                            <p>Limited edition chase variant. Mint in box, never opened.</p>
+                            <div class="product-footer">
+                                <span class="price">$199</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="figures">
+                        <div class="product-image">
+                            🦸
+                        </div>
+                        <div class="product-info">
+                            <h3>Marvel Legends Action Figure</h3>
+                            <p>Limited edition collector's item with all original accessories.</p>
+                            <div class="product-footer">
+                                <span class="price">$65</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="disney">
+                        <div class="product-image">
+                            🏰
+                            <span class="product-badge rare">Exclusive</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Disney Pin Collection Set</h3>
+                            <p>Rare park exclusive limited edition pin collection.</p>
+                            <div class="product-footer">
+                                <span class="price">$125</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="books">
+                        <div class="product-image">
+                            📚
+                        </div>
+                        <div class="product-info">
+                            <h3>First Edition Comic Book</h3>
+                            <p>Vintage first edition in excellent collector's condition.</p>
+                            <div class="product-footer">
+                                <span class="price">$350</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="cards">
+                        <div class="product-image">
+                            🃏
+                            <span class="product-badge hot">Popular</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Magic: The Gathering Booster Box</h3>
+                            <p>Factory sealed booster box from limited edition set.</p>
+                            <div class="product-footer">
+                                <span class="price">$280</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="pokemon">
+                        <div class="product-image">
+                            ⚡
+                            <span class="product-badge new">New</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Pokémon Booster Bundle</h3>
+                            <p>Sealed booster bundle from latest expansion set.</p>
+                            <div class="product-footer">
+                                <span class="price">$95</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="other">
+                        <div class="product-image">
+                            🎨
+                        </div>
+                        <div class="product-info">
+                            <h3>Limited Edition Art Print</h3>
+                            <p>Numbered and signed limited edition collectible art print.</p>
+                            <div class="product-footer">
+                                <span class="price">$175</span>
+                                <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Terms & Conditions Page -->
+    <div class="policy-page" id="termsPage">
+        <div class="container">
+            <div class="policy-content">
+                <a href="#" class="back-btn" onclick="showHome()">← Back to Home</a>
+                
+                <h1>Terms & Conditions</h1>
+                
+                <div class="info-box">
+                    <p><strong>Important:</strong> By using Collectors Vault, you agree to these Terms and Conditions. Please read them carefully to understand your rights and obligations.</p>
+                </div>
+
+                <h2>1. Australian Consumer Law Compliance</h2>
+                <p><strong>We comply with the Australian Consumer Law (ACL).</strong></p>
+                <p>For Australian buyers purchasing from business sellers on our platform, you have automatic guarantees that:</p>
+                <ul>
+                    <li>Items are of acceptable quality</li>
+                    <li>Items match their description</li>
+                    <li>Items are fit for their intended purpose</li>
+                    <li>You can obtain a repair, replacement, or refund if something goes wrong</li>
+                </ul>
+
+                <h2>2. Platform Overview</h2>
+                <h3>2.1 Global Marketplace</h3>
+                <p>Collectors Vault operates as a global online marketplace connecting sellers and buyers worldwide for the sale and purchase of new and vintage collectible items.</p>
+                
+                <h3>2.2 Platform Role</h3>
+                <p>We provide the technology platform that enables transactions between sellers and buyers. <strong>We are not a party to the sale contract between sellers and buyers.</strong> The contract is formed directly between the seller and buyer.</p>
+
+                <h2>3. Item Conditions</h2>
+                <p>Items may be new or vintage. All collectibles must be accurately graded:</p>
+                <ul>
+                    <li><strong>Mint (M):</strong> Perfect condition, as new</li>
+                    <li><strong>Near Mint (NM):</strong> Minimal wear, almost new</li>
+                    <li><strong>Excellent (EX):</strong> Light wear, no major defects</li>
+                    <li><strong>Very Good (VG):</strong> Moderate wear, visible defects</li>
+                    <li><strong>Good (G):</strong> Significant wear, noticeable defects</li>
+                    <li><strong>Fair (F):</strong> Heavy wear, major defects</li>
+                    <li><strong>Poor (P):</strong> Extensive damage, for parts</li>
+                </ul>
+
+                <h2>4. Returns & Refunds</h2>
+                <h3>4.1 Consumer Rights (Australian Buyers)</h3>
+                <div class="success-box">
+                    <p><strong>Major Problems:</strong> You can choose a refund or replacement if the item has a serious fault.</p>
+                    <p><strong>Minor Problems:</strong> The seller must provide a free repair, replacement, or refund within a reasonable time.</p>
+                </div>
+
+                <h3>4.2 International Transactions</h3>
+                <p>For international transactions, buyers and sellers should agree on return policies before purchase. Sellers must clearly state their return policies in listings.</p>
+
+                <h2>5. Selling Fees</h2>
+                <ul>
+                    <li>First 10 listings per month: Free</li>
+                    <li>Commission on sale: 10% of final price</li>
+                    <li>Featured listing: $5 USD per listing</li>
+                    <li>Payment processing: 2.5% + $0.30 USD per transaction</li>
+                </ul>
+
+                <h2>6. Prohibited Items</h2>
+                <div class="warning-box">
+                    <p><strong>Never Allowed:</strong></p>
+                    <ul>
+                        <li>Counterfeit or fake items</li>
+                        <li>Stolen property</li>
+                        <li>Second-hand clothing, kitchenware, or consumer electronics</li>
+                        <li>Anything illegal or dangerous</li>
+                        <li>Items outside our collectibles focus</li>
+                    </ul>
+                </div>
+
+                <h2>7. International Shipping</h2>
+                <p>For international transactions:</p>
+                <ul>
+                    <li>Buyers are responsible for customs duties and import taxes</li>
+                    <li>Sellers must comply with export regulations</li>
+                    <li>Delivery times may vary based on customs processing</li>
+                    <li>Insurance is strongly recommended for high-value items</li>
+                </ul>
+
+                <h2>8. Contact Information</h2>
+                <p>For support or inquiries:</p>
+                <ul>
+                    <li>Email: support@collectorsvault.com</li>
+                    <li>Hours: 24/7 support available</li>
+                </ul>
+
+                <h2>9. Governing Law</h2>
+                <p>These Terms are governed by the laws of New South Wales, Australia. For international users, local consumer protection laws may also apply.</p>
+
+                <div class="info-box">
+                    <p><strong>Last Updated:</strong> February 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acceptable Items Page -->
+    <div class="policy-page" id="acceptableItemsPage">
+        <div class="container">
+            <div class="policy-content">
+                <a href="#" class="back-btn" onclick="showHome()">← Back to Home</a>
+                
+                <h1>What We Sell</h1>
+                
+                <div class="success-box">
+                    <p>Collectors Vault is a specialized global marketplace for new and vintage collectibles. We focus exclusively on items with genuine collectible value.</p>
+                </div>
+
+                <h2>Allowed Categories</h2>
+
+                <h3>Books</h3>
+                <p>New and vintage books including:</p>
+                <ul>
+                    <li>Fiction and non-fiction books</li>
+                    <li>Comic books and graphic novels</li>
+                    <li>Manga and anime books</li>
+                    <li>First editions and signed copies</li>
+                    <li>Vintage and antique books</li>
+                    <li>Collectible magazines and periodicals</li>
+                </ul>
+
+                <h3>Pokémon</h3>
+                <p>All Pokémon collectibles including:</p>
+                <ul>
+                    <li>Pokémon trading cards (graded and ungraded)</li>
+                    <li>Sealed booster packs and boxes</li>
+                    <li>Pokémon figurines and plush</li>
+                    <li>Pokémon video games (sealed or collectible)</li>
+                    <li>Pokémon merchandise and memorabilia</li>
+                    <li>Vintage Pokémon items</li>
+                </ul>
+
+                <h3>Puzzles</h3>
+                <ul>
+                    <li>New and vintage jigsaw puzzles</li>
+                    <li>3D puzzles</li>
+                    <li>Limited edition and discontinued puzzles</li>
+                    <li>Collectible puzzle brands</li>
+                </ul>
+
+                <h3>Figurines & Collectible Toys</h3>
+                <ul>
+                    <li>New and vintage action figures</li>
+                    <li>Anime and manga figurines</li>
+                    <li>Collectible statues and busts</li>
+                    <li>Designer toys and art toys</li>
+                    <li>Model kits (built or unbuilt)</li>
+                </ul>
+
+                <h3>Funko Pops</h3>
+                <ul>
+                    <li>Funko Pop vinyl figures (all series)</li>
+                    <li>Chase variants and exclusives</li>
+                    <li>Convention exclusive Pops</li>
+                    <li>Vaulted and retired Pops</li>
+                </ul>
+
+                <h3>Disney Collectibles</h3>
+                <ul>
+                    <li>Disney pins and pin collections</li>
+                    <li>Disney figurines and statues</li>
+                    <li>Disney park exclusives and limited editions</li>
+                    <li>Vintage Disney items</li>
+                </ul>
+
+                <h3>LEGO & Building Blocks</h3>
+                <ul>
+                    <li>New sealed LEGO sets</li>
+                    <li>Retired and discontinued LEGO sets</li>
+                    <li>Vintage LEGO sets</li>
+                    <li>LEGO collectible minifigures</li>
+                    <li>Limited edition LEGO sets</li>
+                </ul>
+
+                <h3>Trading Cards</h3>
+                <ul>
+                    <li>Sports cards (new and vintage)</li>
+                    <li>Magic: The Gathering cards</li>
+                    <li>Yu-Gi-Oh! cards</li>
+                    <li>Other collectible card games</li>
+                </ul>
+
+                <h3>Other Collectibles</h3>
+                <ul>
+                    <li>Movie and TV memorabilia</li>
+                    <li>Video game collectibles</li>
+                    <li>Coins and stamps</li>
+                    <li>Die-cast model cars</li>
+                    <li>Limited edition art prints</li>
+                    <li>Vintage advertising items</li>
+                    <li>Sports memorabilia</li>
+                </ul>
+
+                <h2>Prohibited Items</h2>
+
+                <div class="warning-box">
+                    <p><strong>Not Allowed:</strong></p>
+                    <ul>
+                        <li>Used clothing, shoes, or fashion accessories</li>
+                        <li>Second-hand kitchenware or appliances</li>
+                        <li>Consumer electronics (phones, tablets, computers)</li>
+                        <li>General household items</li>
+                        <li>Counterfeit or fake items</li>
+                        <li>Stolen property</li>
+                        <li>Illegal or dangerous items</li>
+                    </ul>
+                </div>
+
+                <h2>Questions?</h2>
+                <div class="info-box">
+                    <p>If you're unsure whether your item is allowed, contact us:</p>
+                    <p><strong>Email:</strong> support@collectorsvault.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <button class="close-modal" onclick="closeModal('login')">×</button>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+                Don't have an account? <a href="#" style="color: var(--bright-blue); font-weight: 600; text-decoration: none;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Sell Item Modal -->
+    <div class="modal" id="sellModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>List Your Item</h2>
+                <button class="close-modal" onclick="closeModal('sell')">×</button>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label>Item Title</label>
+                    <input type="text" placeholder="e.g., Vintage LEGO Castle Set">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select>
+                        <option>Books</option>
+                        <option>Pokémon</option>
+                        <option>LEGO Sets</option>
+                        <option>Jigsaw Puzzles</option>
+                        <option>Figurines & Action Figures</option>
+                        <option>Funko Pops</option>
+                        <option>Disney Collectibles</option>
+                        <option>Trading Cards</option>
+                        <option>Other Collectibles</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Condition</label>
+                    <select>
+                        <option>New - Sealed/Unopened</option>
+                        <option>Mint (M) - Perfect condition</option>
+                        <option>Near Mint (NM) - Almost perfect</option>
+                        <option>Excellent (EX) - Light wear</option>
+                        <option>Very Good (VG) - Moderate wear</option>
+                        <option>Good (G) - Significant wear</option>
+                        <option>Fair (F) - Heavy wear</option>
+                        <option>Poor (P) - For parts/restoration</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (USD)</label>
+                    <input type="number" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="4" placeholder="Describe your item's condition, age (new or vintage), history, and any special features..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">List Item</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Collectors Vault</h3>
+                    <p>The premier global marketplace for new and vintage authenticated collectibles. Buy and sell with confidence worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showHome()">Home</a></li>
+                        <li><a href="#" onclick="showAcceptableItems()">What We Sell</a></li>
+                        <li><a href="#" onclick="showTerms()">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Seller Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Books & Comics</a></li>
+                        <li><a href="#">Pokémon</a></li>
+                        <li><a href="#">LEGO Sets</a></li>
+                        <li><a href="#">Puzzles</a></li>
+                        <li><a href="#">Trading Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Buyer Protection</a></li>
+                        <li><a href="#">Report an Issue</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Collectors Vault. Based in Australia, serving collectors worldwide | <a href="#" onclick="showTerms()">Terms</a> | <a href="#">Privacy</a></p>
+                <p style="margin-top: 0.5rem;">Email: support@collectorsvault.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showHome() {
+            document.querySelector('.home-content').classList.remove('hidden');
+            document.getElementById('termsPage').classList.remove('active');
+            document.getElementById('acceptableItemsPage').classList.remove('active');
+            window.scrollTo(0, 0);
+            return false;
+        }
+
+        function showTerms() {
+            document.querySelector('.home-content').classList.add('hidden');
+            document.getElementById('termsPage').classList.add('active');
+            document.getElementById('acceptableItemsPage').classList.remove('active');
+            window.scrollTo(0, 0);
+            return false;
+        }
+
+        function showAcceptableItems() {
+            document.querySelector('.home-content').classList.add('hidden');
+            document.getElementById('termsPage').classList.remove('active');
+            document.getElementById('acceptableItemsPage').classList.add('active');
+            window.scrollTo(0, 0);
+            return false;
+        }
+
+        function filterCategory(category) {
+            const pills = document.querySelectorAll('.category-pill');
+            pills.forEach(pill => pill.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            if (modal) {
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        function addToCart(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = 'Added';
+            button.classList.add('added');
+            
+            const cartCount = document.querySelector('.cart-count');
+            cartCount.textContent = parseInt(cartCount.textContent) + 1;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('added');
+            }, 2000);
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('This is a demo. In production, this would submit to your backend.');
+            });
+        });
+    </script>
+</body>
+</html>

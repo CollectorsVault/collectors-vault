@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Profile - Collectors Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gold: #d4af37; --bright-gold: #f4d03f; --accent-blue: #3b82f6;
+            --success: #10b981; --error: #ef4444; --bg-primary: #000000;
+            --bg-card: #111111; --bg-elevated: #1a1a1a; --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af; --border: #1f2937; --border-bright: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-primary);
+            color: var(--text-primary); line-height: 1.6; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; padding: 2rem;
+        }
+        .container { max-width: 800px; width: 100%; }
+        .progress-bar {
+            display: flex; justify-content: space-between; margin-bottom: 3rem; position: relative;
+        }
+        .progress-bar::before {
+            content: ''; position: absolute; top: 20px; left: 50px; right: 50px;
+            height: 2px; background: var(--border); z-index: 0;
+        }
+        .progress-step {
+            display: flex; flex-direction: column; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .step-circle {
+            width: 40px; height: 40px; border-radius: 50%; background: var(--bg-card);
+            border: 2px solid var(--border-bright); display: flex; align-items: center;
+            justify-content: center; font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .step-circle.active {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            border-color: var(--primary-gold); color: var(--bg-primary);
+        }
+        .step-circle.complete {
+            background: var(--success); border-color: var(--success); color: white;
+        }
+        .step-label { font-size: 0.875rem; color: var(--text-secondary); }
+        .step-label.active { color: var(--primary-gold); font-weight: 600; }
+        .form-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 3rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800;
+            margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .subtitle { color: var(--text-secondary); margin-bottom: 2rem; }
+        .section-title {
+            font-size: 1.125rem; font-weight: 700; color: var(--primary-gold);
+            margin-top: 2rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border);
+        }
+        .section-title:first-of-type { margin-top: 0; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        label {
+            display: block; font-weight: 600; margin-bottom: 0.5rem;
+            color: var(--primary-gold); font-size: 0.9375rem;
+        }
+        label .optional { color: var(--text-secondary); font-weight: 400; }
+        input[type="text"], input[type="file"], select, textarea {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border-bright);
+            border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.9375rem;
+            background: var(--bg-elevated); color: var(--text-primary); transition: all 0.3s ease;
+        }
+        textarea { resize: vertical; min-height: 100px; }
+        input::placeholder, textarea::placeholder { color: var(--text-secondary); }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--primary-gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .profile-pic-upload {
+            display: flex; align-items: center; gap: 2rem;
+        }
+        .pic-preview {
+            width: 100px; height: 100px; border-radius: 50%; background: var(--bg-elevated);
+            border: 3px solid var(--border-bright); display: flex; align-items: center;
+            justify-content: center; font-size: 2.5rem; overflow: hidden;
+        }
+        .pic-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .checkbox-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem;
+        }
+        .checkbox-option {
+            display: flex; align-items: center; gap: 0.5rem; cursor: pointer;
+        }
+        .checkbox-option input[type="checkbox"] {
+            width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary-gold);
+        }
+        .checkbox-option label {
+            margin: 0; cursor: pointer; color: var(--text-primary);
+            font-weight: 500; font-size: 0.9375rem;
+        }
+        .toggle-switch {
+            position: relative; display: inline-block; width: 50px; height: 24px;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border-bright); transition: 0.3s; border-radius: 24px;
+        }
+        .toggle-slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px;
+            bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%;
+        }
+        input:checked + .toggle-slider {
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+        }
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        .toggle-group {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem; background: var(--bg-elevated); border-radius: 8px; margin-bottom: 1rem;
+        }
+        .info-text { font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem; }
+        .btn-container { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn-secondary {
+            flex: 1; background: transparent; color: var(--text-secondary);
+            border: none; padding: 1rem; border-radius: 8px; font-weight: 600;
+            font-size: 1rem; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-secondary:hover { color: var(--primary-gold); }
+        .btn-primary {
+            flex: 2; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); border: none; padding: 1rem; border-radius: 8px;
+            font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        @media (max-width: 768px) {
+            .form-card { padding: 2rem 1.5rem; }
+            .form-row, .checkbox-grid { grid-template-columns: 1fr; }
+            .profile-pic-upload { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-step">
+                <div class="step-circle complete">✓</div>
+                <span class="step-label">Account</span>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle active">2</div>
+                <span class="step-label active">Profile</span>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h1>Complete Your Profile</h1>
+            <p class="subtitle">Help us personalize your experience</p>
+
+            <form id="buyerProfileForm">
+                <div class="section-title">Profile Picture</div>
+                <div class="form-group">
+                    <div class="profile-pic-upload">
+                        <div class="pic-preview" id="picPreview">👤</div>
+                        <div style="flex: 1;">
+                            <input type="file" id="profilePic" accept="image/*" style="display: none;">
+                            <button type="button" class="btn-primary" onclick="document.getElementById('profilePic').click()">Upload Photo</button>
+                            <p class="info-text">Optional - You can add this later</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">About You</div>
+                <div class="form-group">
+                    <label>Bio <span class="optional">(Optional)</span></label>
+                    <textarea id="bio" placeholder="Tell us about yourself and your collecting interests..."></textarea>
+                </div>
+
+                <div class="section-title">Collecting Interests</div>
+                <div class="form-group">
+                    <label>What do you collect? <span class="optional">(Select all that apply)</span></label>
+                    <div class="checkbox-grid">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="books" value="books">
+                            <label for="books">Books</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="lego" value="lego">
+                            <label for="lego">LEGO</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="pokemon" value="pokemon">
+                            <label for="pokemon">Pokémon</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="puzzles" value="puzzles">
+                            <label for="puzzles">Puzzles</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="figurines" value="figurines">
+                            <label for="figurines">Figurines</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="funko" value="funko">
+                            <label for="funko">Funko Pops</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="disney" value="disney">
+                            <label for="disney">Disney</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="cards" value="cards">
+                            <label for="cards">Trading Cards</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="comics" value="comics">
+                            <label for="comics">Comics</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="vintage" value="vintage">
+                            <label for="vintage">Vintage Items</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sports" value="sports">
+                            <label for="sports">Sports Memorabilia</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="other" value="other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">Preferences</div>
+                <div class="form-group">
+                    <label>Preferred Currency</label>
+                    <select id="currency">
+                        <option value="USD">USD ($) - US Dollar</option>
+                        <option value="AUD">AUD ($) - Australian Dollar</option>
+                        <option value="EUR">EUR (€) - Euro</option>
+                        <option value="GBP">GBP (£) - British Pound</option>
+                        <option value="CAD">CAD ($) - Canadian Dollar</option>
+                        <option value="JPY">JPY (¥) - Japanese Yen</option>
+                        <option value="NZD">NZD ($) - New Zealand Dollar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Notifications</label>
+                    <div class="toggle-group">
+                        <span>New items matching my interests</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyNewItems" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span>Price drops on watched items</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyPriceDrops" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span>Weekly newsletter & deals</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyNewsletter">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span>Order updates & shipping notifications</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyOrders" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section-title">Security</div>
+                <div class="form-group">
+                    <label>Security Question</label>
+                    <select id="securityQuestion">
+                        <option value="">Choose a security question</option>
+                        <option value="pet">What was your first pet's name?</option>
+                        <option value="city">In what city were you born?</option>
+                        <option value="school">What was the name of your elementary school?</option>
+                        <option value="food">What is your favorite food?</option>
+                        <option value="book">What was your favorite book as a child?</option>
+                        <option value="teacher">What was your favorite teacher's name?</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Answer</label>
+                    <input type="text" id="securityAnswer" placeholder="Your answer">
+                    <p class="info-text">This will help you recover your account if you forget your password</p>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-group">
+                        <div>
+                            <strong>Two-Factor Authentication</strong>
+                            <p class="info-text" style="margin-top: 0.25rem;">Add an extra layer of security to your account</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enable2FA">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button type="button" class="btn-secondary" onclick="skipProfile()">Skip for Now</button>
+                    <button type="submit" class="btn-primary">Complete Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Profile picture preview
+        document.getElementById('profilePic').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('picPreview').innerHTML = `<img src="${e.target.result}" alt="Profile">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function skipProfile() {
+            if (confirm('Are you sure you want to skip profile setup? You can always complete this later in your account settings.')) {
+                window.location.href = 'CollectorsVault_GoldTheme.htm';
+            }
+        }
+
+        document.getElementById('buyerProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const interests = Array.from(document.querySelectorAll('.checkbox-grid input:checked')).map(cb => cb.value);
+            
+            const profileData = {
+                bio: document.getElementById('bio').value,
+                interests: interests,
+                currency: document.getElementById('currency').value,
+                notifications: {
+                    newItems: document.getElementById('notifyNewItems').checked,
+                    priceDrops: document.getElementById('notifyPriceDrops').checked,
+                    newsletter: document.getElementById('notifyNewsletter').checked,
+                    orders: document.getElementById('notifyOrders').checked
+                },
+                security: {
+                    question: document.getElementById('securityQuestion').value,
+                    answer: document.getElementById('securityAnswer').value,
+                    twoFactor: document.getElementById('enable2FA').checked
+                }
+            };
+            
+            sessionStorage.setItem('profileData', JSON.stringify(profileData));
+            
+            alert('Profile completed successfully! Welcome to Collectors Vault!');
+            window.location.href = 'CollectorsVault_GoldTheme.htm';
+        });
+    </script>
+</body>
+</html>

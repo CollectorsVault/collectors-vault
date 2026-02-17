@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Tips - Collectors Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gold: #d4af37; --bright-gold: #f4d03f; --accent-blue: #3b82f6;
+            --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+            --bg-primary: #000000; --bg-card: #111111; --bg-elevated: #1a1a1a;
+            --text-primary: #e5e7eb; --text-secondary: #9ca3af;
+            --border: #1f2937; --border-bright: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-primary);
+            color: var(--text-primary); line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem; background: var(--bg-elevated);
+            color: var(--primary-gold); border: 1px solid var(--border-bright);
+            padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; cursor: pointer;
+            transition: all 0.3s ease; margin-bottom: 2rem; text-decoration: none;
+        }
+        .back-btn:hover {
+            background: var(--bg-card); border-color: var(--primary-gold); transform: translateY(-2px);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 800;
+            margin-bottom: 1rem; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .subtitle { color: var(--text-secondary); font-size: 1.125rem; margin-bottom: 3rem; }
+        .tabs {
+            display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border);
+        }
+        .tab {
+            padding: 1rem 2rem; background: transparent; border: none; color: var(--text-secondary);
+            font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s ease;
+            border-bottom: 3px solid transparent; margin-bottom: -2px;
+        }
+        .tab.active {
+            color: var(--primary-gold); border-bottom-color: var(--primary-gold);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .content-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        h2:first-child { margin-top: 0; }
+        h3 {
+            font-size: 1.25rem; font-weight: 600; color: var(--primary-gold);
+            margin-top: 1.5rem; margin-bottom: 0.75rem;
+        }
+        p { margin-bottom: 1rem; color: var(--text-secondary); line-height: 1.8; }
+        strong { color: var(--text-primary); font-weight: 600; }
+        ul { margin-left: 1.5rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.75rem; color: var(--text-secondary); line-height: 1.8; }
+        .do-dont-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;
+        }
+        .do-box, .dont-box {
+            padding: 1.5rem; border-radius: 8px; border-left: 4px solid;
+        }
+        .do-box {
+            background: rgba(16, 185, 129, 0.1); border-color: var(--success);
+        }
+        .dont-box {
+            background: rgba(239, 68, 68, 0.1); border-color: var(--error);
+        }
+        .box-title {
+            font-weight: 700; font-size: 1.125rem; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .do-box .box-title { color: var(--success); }
+        .dont-box .box-title { color: var(--error); }
+        .warning-box {
+            background: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--primary-gold);
+            padding: 1.5rem; border-radius: 8px; margin: 2rem 0;
+        }
+        .info-box {
+            background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem; border-radius: 8px; margin: 2rem 0;
+        }
+        .scam-alert {
+            background: rgba(239, 68, 68, 0.1); border: 2px solid var(--error);
+            border-radius: 8px; padding: 1.5rem; margin: 2rem 0;
+        }
+        .scam-alert h4 {
+            color: var(--error); font-size: 1.125rem; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .content-card { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            .do-dont-grid { grid-template-columns: 1fr; }
+            .tabs { overflow-x: auto; }
+            .tab { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="CollectorsVault_GoldTheme.htm" class="back-btn">← Back to Home</a>
+        
+        <h1>Safety Tips</h1>
+        <p class="subtitle">Stay safe and secure on Collectors Vault</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('buyer')">🛍️ For Buyers</button>
+            <button class="tab" onclick="showTab('seller')">🏪 For Sellers</button>
+            <button class="tab" onclick="showTab('scams')">🚨 Avoid Scams</button>
+        </div>
+
+        <!-- BUYER TAB -->
+        <div class="tab-content active" id="buyer-content">
+            <div class="content-card">
+                <h2>Buyer Safety Guide</h2>
+                <p>Follow these tips to shop safely and avoid common pitfalls when buying collectibles.</p>
+
+                <div class="do-dont-grid">
+                    <div class="do-box">
+                        <div class="box-title">✅ DO</div>
+                        <ul style="margin-left: 1rem;">
+                            <li>Check seller ratings and reviews before purchasing</li>
+                            <li>Read the entire item description carefully</li>
+                            <li>Ask questions if anything is unclear</li>
+                            <li>Save screenshots of listings</li>
+                            <li>Only pay through PayPal on Collectors Vault</li>
+                            <li>Record unboxing videos for expensive items</li>
+                            <li>Inspect items immediately upon arrival</li>
+                            <li>Contact seller first if there's an issue</li>
+                        </ul>
+                    </div>
+                    <div class="dont-box">
+                        <div class="box-title">❌ DON'T</div>
+                        <ul style="margin-left: 1rem;">
+                            <li>Send payment outside of Collectors Vault</li>
+                            <li>Share personal contact info in messages</li>
+                            <li>Accept "too good to be true" deals</li>
+                            <li>Buy from sellers with no ratings</li>
+                            <li>Skip reading the return policy</li>
+                            <li>Wait weeks before checking your item</li>
+                            <li>Accept suspicious payment requests</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>🔍 Before You Buy</h3>
+                <ul>
+                    <li><strong>Check Seller Profile:</strong> Look for verified badges, ratings above 4.5 stars, and recent positive reviews</li>
+                    <li><strong>Review Photos Carefully:</strong> Make sure photos show the actual item, not stock images. Look for multiple angles and close-ups</li>
+                    <li><strong>Read Condition Grading:</strong> Understand what "Near Mint", "Good", etc. mean. Ask for clarification if unsure</li>
+                    <li><strong>Check Return Policy:</strong> Know if returns are accepted and who pays return shipping</li>
+                    <li><strong>Verify Authenticity Claims:</strong> For expensive items, ask for certificates, receipts, or authentication</li>
+                </ul>
+
+                <h3>💳 Payment Safety</h3>
+                <div class="info-box">
+                    <p><strong>🛡️ Always Use PayPal Through Collectors Vault</strong></p>
+                    <p style="margin-top: 0.5rem;">PayPal's Buyer Protection covers you if the item doesn't arrive or isn't as described. Never accept requests to pay outside the platform - that's a scam!</p>
+                </div>
+
+                <h3>📦 When Your Item Arrives</h3>
+                <ol>
+                    <li><strong>Inspect Packaging:</strong> Check for signs of tampering or damage before opening</li>
+                    <li><strong>Record Unboxing:</strong> Take photos or video, especially for items over $100</li>
+                    <li><strong>Check Against Listing:</strong> Compare item to photos and description immediately</li>
+                    <li><strong>Test Functionality:</strong> For items like electronics or mechanical toys, test right away</li>
+                    <li><strong>Document Issues:</strong> Take clear photos of any problems from multiple angles</li>
+                    <li><strong>Contact Seller Within 48 Hours:</strong> Report any issues quickly</li>
+                </ol>
+
+                <h3>🚩 Red Flags to Watch For</h3>
+                <div class="warning-box">
+                    <strong>Be cautious if:</strong>
+                    <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                        <li>Price is significantly below market value (50%+ off)</li>
+                        <li>Seller has zero or very few reviews</li>
+                        <li>Only stock photos are shown, no actual item photos</li>
+                        <li>Seller rushes you to buy ("only available today!")</li>
+                        <li>Seller asks you to contact them off-platform</li>
+                        <li>Seller requests payment via gift cards, wire transfer, or cryptocurrency</li>
+                        <li>Description is vague or has poor grammar/spelling</li>
+                        <li>Seller can't answer basic questions about the item</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELLER TAB -->
+        <div class="tab-content" id="seller-content">
+            <div class="content-card">
+                <h2>Seller Safety Guide</h2>
+                <p>Protect yourself and build a trustworthy reputation with these best practices.</p>
+
+                <div class="do-dont-grid">
+                    <div class="do-box">
+                        <div class="box-title">✅ DO</div>
+                        <ul style="margin-left: 1rem;">
+                            <li>Use accurate, detailed descriptions</li>
+                            <li>Take clear photos from all angles</li>
+                            <li>Photograph all flaws or damage</li>
+                            <li>Use tracking on every shipment</li>
+                            <li>Package items securely</li>
+                            <li>Respond to messages within 24 hours</li>
+                            <li>Keep proof of shipping</li>
+                            <li>Ship to PayPal-confirmed addresses only</li>
+                        </ul>
+                    </div>
+                    <div class="dont-box">
+                        <div class="box-title">❌ DON'T</div>
+                        <ul style="margin-left: 1rem;">
+                            <li>Exaggerate item condition</li>
+                            <li>Use only stock photos</li>
+                            <li>Ship without tracking</li>
+                            <li>Accept payment outside Collectors Vault</li>
+                            <li>Share personal contact information</li>
+                            <li>Ship to addresses different from PayPal</li>
+                            <li>Ignore buyer questions</li>
+                            <li>Reuse damaged packaging materials</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>📸 Creating Great Listings</h3>
+                <ul>
+                    <li><strong>Multiple Photos:</strong> Take at least 6-8 photos showing all angles, front, back, sides, top, bottom</li>
+                    <li><strong>Show Flaws:</strong> Photograph any damage, wear, or imperfections clearly</li>
+                    <li><strong>Include Details:</strong> Serial numbers, authentication marks, signatures</li>
+                    <li><strong>Good Lighting:</strong> Natural light is best. Avoid harsh shadows</li>
+                    <li><strong>Clean Background:</strong> Plain white or neutral background helps item stand out</li>
+                    <li><strong>Scale Reference:</strong> Include a ruler or common object for size reference</li>
+                </ul>
+
+                <h3>📝 Writing Descriptions</h3>
+                <ul>
+                    <li><strong>Be Specific:</strong> Include brand, year, edition, condition, dimensions</li>
+                    <li><strong>Condition Grading:</strong> Use our standard grading system (Mint, Near Mint, Excellent, etc.)</li>
+                    <li><strong>Disclose Everything:</strong> Mention ALL flaws, even minor ones. Better to over-disclose</li>
+                    <li><strong>Include Provenance:</strong> Where/when you got it, original purchase price, previous owners</li>
+                    <li><strong>Be Honest:</strong> Never misrepresent authenticity or condition</li>
+                </ul>
+
+                <h3>📦 Shipping Best Practices</h3>
+                <ol>
+                    <li><strong>Photograph Before Packing:</strong> Take photos of item from all angles</li>
+                    <li><strong>Photograph Packaging Process:</strong> Show item being wrapped and boxed</li>
+                    <li><strong>Use Proper Materials:</strong> Bubble wrap, packing peanuts, sturdy boxes</li>
+                    <li><strong>Double Box Fragile Items:</strong> Use box-in-box method for breakables</li>
+                    <li><strong>Always Use Tracking:</strong> Required for all items. Signature for items over $500</li>
+                    <li><strong>Photograph Shipping Label:</strong> Proof of correct address and tracking number</li>
+                    <li><strong>Ship Within 3 Business Days:</strong> Prompt shipping = happy buyers = good reviews</li>
+                </ol>
+
+                <h3>💰 Protecting Your Earnings</h3>
+                <div class="info-box">
+                    <p><strong>PayPal Seller Protection Requirements:</strong></p>
+                    <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                        <li>Ship to the address shown on the PayPal transaction details</li>
+                        <li>Provide tracking information that can be verified online</li>
+                        <li>Ship within the timeframe specified in your listing</li>
+                        <li>Keep proof of shipment (tracking number, receipt)</li>
+                    </ul>
+                </div>
+
+                <h3>🚩 Buyer Red Flags</h3>
+                <div class="warning-box">
+                    <strong>Be cautious of buyers who:</strong>
+                    <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                        <li>Ask you to ship to an address different from PayPal</li>
+                        <li>Request to pay outside of Collectors Vault</li>
+                        <li>Ask for your personal contact information</li>
+                        <li>Want you to declare lower value on customs forms</li>
+                        <li>Use urgent or pressuring language</li>
+                        <li>Request payment via friends & family PayPal</li>
+                        <li>Ask you to send item before payment clears</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCAMS TAB -->
+        <div class="tab-content" id="scams-content">
+            <div class="content-card">
+                <h2>Common Scams & How to Avoid Them</h2>
+                <p>Learn to recognize and avoid the most common scams on online marketplaces.</p>
+
+                <div class="scam-alert">
+                    <h4>🚨 NEVER Pay Outside the Platform!</h4>
+                    <p style="margin: 0;">The #1 scam on marketplaces is asking for payment outside the platform (PayPal friends & family, Venmo, wire transfer, gift cards). This bypasses ALL buyer protection. If someone asks you to do this - REPORT THEM immediately!</p>
+                </div>
+
+                <h3>Common Buyer Scams</h3>
+                
+                <h4 style="color: var(--error); margin-top: 1.5rem;">1. Off-Platform Payment Scam</h4>
+                <p><strong>How it works:</strong> Scammer asks you to pay via PayPal "friends & family", Venmo, Cash App, wire transfer, or gift cards to "avoid fees".</p>
+                <p><strong>Why it's dangerous:</strong> No buyer protection. Once money is sent, it's gone.</p>
+                <p><strong>How to avoid:</strong> ONLY pay through Collectors Vault's PayPal checkout. Report anyone asking for off-platform payment.</p>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">2. Fake Tracking Scam</h4>
+                <p><strong>How it works:</strong> Seller provides a valid tracking number but ships an empty box or something worthless to your address.</p>
+                <p><strong>Why it's dangerous:</strong> Tracking shows "delivered" so seller can claim they sent it.</p>
+                <p><strong>How to avoid:</strong> Buy from verified sellers with good ratings. Record unboxing videos. Report immediately if package weight doesn't match.</p>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">3. Counterfeit Items</h4>
+                <p><strong>How it works:</strong> Fake items sold as authentic (common with Pokémon cards, designer toys, vintage items).</p>
+                <p><strong>Why it's dangerous:</strong> You pay real prices for worthless fakes.</p>
+                <p><strong>How to avoid:</strong> Ask for authentication certificates. Research authentication markers. For expensive items ($200+), get professional authentication.</p>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">4. Phishing Messages</h4>
+                <p><strong>How it works:</strong> Fake emails or messages claiming to be from Collectors Vault or PayPal asking you to click links or provide login info.</p>
+                <p><strong>Why it's dangerous:</strong> Scammers steal your account credentials and payment info.</p>
+                <p><strong>How to avoid:</strong> Never click links in unexpected emails. Always log in directly through collectorsvault.com. Check sender email addresses carefully.</p>
+
+                <h3>Common Seller Scams</h3>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">1. False "Item Not Received" Claim</h4>
+                <p><strong>How it works:</strong> Buyer claims item never arrived even though tracking shows delivery.</p>
+                <p><strong>Why it's dangerous:</strong> PayPal might refund buyer if you can't prove delivery.</p>
+                <p><strong>How to avoid:</strong> ALWAYS use tracking. For items over $500, require signature confirmation. Keep all shipping receipts.</p>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">2. Empty Box Return Scam</h4>
+                <p><strong>How it works:</strong> Buyer claims item was damaged, you authorize return, they send back empty box or different item.</p>
+                <p><strong>Why it's dangerous:</strong> You lose both the item and the money.</p>
+                <p><strong>How to avoid:</strong> Photo packaging process. Record return unboxing. Report to Collectors Vault if return doesn't match what you sent.</p>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">3. Address Redirect Scam</h4>
+                <p><strong>How it works:</strong> Buyer provides confirmed address, then tries to redirect shipment to different address after purchase.</p>
+                <p><strong>Why it's dangerous:</strong> You lose seller protection if you ship to different address.</p>
+                <p><strong>How to avoid:</strong> ONLY ship to PayPal-confirmed address. Never agree to address changes after payment.</p>
+
+                <h4 style="color: var(--error); margin-top: 1.5rem;">4. Overpayment Scam</h4>
+                <p><strong>How it works:</strong> Buyer "accidentally" overpays, asks you to refund difference via different method.</p>
+                <p><strong>Why it's dangerous:</strong> Original payment is fraudulent and will be reversed. Your refund is lost.</p>
+                <p><strong>How to avoid:</strong> Never refund overpayments outside of PayPal. Contact Collectors Vault support if this happens.</p>
+
+                <h3>How to Report Scams</h3>
+                <div class="info-box">
+                    <p><strong>If you encounter a scam:</strong></p>
+                    <ol style="margin-top: 0.5rem; margin-bottom: 0;">
+                        <li>Take screenshots of all communications</li>
+                        <li>Report the user on Collectors Vault immediately</li>
+                        <li>Report to PayPal if payment was involved</li>
+                        <li>Email us at: safety@collectorsvault.com</li>
+                        <li>For fraud involving $1000+, report to local police</li>
+                    </ol>
+                </div>
+
+                <h3>General Safety Rules</h3>
+                <ul>
+                    <li>✅ If it seems too good to be true, it probably is</li>
+                    <li>✅ Trust your instincts - if something feels off, don't proceed</li>
+                    <li>✅ Do your research - check market prices before buying</li>
+                    <li>✅ Start small - test new sellers with small purchases first</li>
+                    <li>✅ Keep all communications on-platform</li>
+                    <li>✅ Document everything - screenshots, photos, videos</li>
+                    <li>✅ Read reviews and check seller history</li>
+                    <li>✅ Verify before you trust</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + '-content').classList.add('active');
+        }
+    </script>
+</body>
+</html>

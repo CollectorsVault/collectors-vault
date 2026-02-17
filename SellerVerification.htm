@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Verification - Collectors Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gold: #d4af37; --bright-gold: #f4d03f; --accent-blue: #3b82f6;
+            --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+            --bg-primary: #000000; --bg-card: #111111; --bg-elevated: #1a1a1a;
+            --text-primary: #e5e7eb; --text-secondary: #9ca3af;
+            --border: #1f2937; --border-bright: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-primary);
+            color: var(--text-primary); line-height: 1.6; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; padding: 2rem;
+        }
+        .container { max-width: 800px; width: 100%; }
+        .form-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 3rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800;
+            margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .subtitle { color: var(--text-secondary); margin-bottom: 2rem; }
+        .verification-level {
+            background: var(--bg-elevated); border: 2px solid var(--border-bright);
+            border-radius: 12px; padding: 2rem; margin-bottom: 2rem;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .verification-level:hover { border-color: var(--primary-gold); }
+        .verification-level.active {
+            border-color: var(--primary-gold); background: rgba(212, 175, 55, 0.1);
+        }
+        .level-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;
+        }
+        .level-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary-gold);
+        }
+        .level-badge {
+            padding: 0.375rem 0.75rem; border-radius: 50px; font-size: 0.875rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .level-badge.required { background: var(--error); color: white; }
+        .level-badge.recommended { background: var(--warning); color: var(--bg-primary); }
+        .level-badge.optional { background: var(--accent-blue); color: white; }
+        .level-description { color: var(--text-secondary); margin-bottom: 1rem; }
+        .requirements-list { list-style: none; padding: 0; }
+        .requirements-list li {
+            padding: 0.5rem 0; display: flex; align-items: center; gap: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .requirements-list li::before { content: '✓'; color: var(--success); font-weight: 700; }
+        .benefits {
+            background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success);
+            padding: 1rem; border-radius: 8px; margin-top: 1rem;
+        }
+        .benefits-title {
+            color: var(--success); font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .section-title {
+            font-size: 1.125rem; font-weight: 700; color: var(--primary-gold);
+            margin-top: 2rem; margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        label {
+            display: block; font-weight: 600; margin-bottom: 0.5rem;
+            color: var(--primary-gold); font-size: 0.9375rem;
+        }
+        label .required { color: var(--error); }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="file"] {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border-bright);
+            border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.9375rem;
+            background: var(--bg-elevated); color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none; border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .info-text {
+            font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;
+        }
+        .upload-area {
+            border: 2px dashed var(--border-bright); border-radius: 8px;
+            padding: 2rem; text-align: center; cursor: pointer;
+            transition: all 0.3s ease; background: var(--bg-elevated);
+        }
+        .upload-area:hover { border-color: var(--primary-gold); background: rgba(212, 175, 55, 0.05); }
+        .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .btn-primary {
+            width: 100%; background: linear-gradient(135deg, var(--primary-gold), var(--bright-gold));
+            color: var(--bg-primary); border: none; padding: 1rem; border-radius: 8px;
+            font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        .info-box {
+            background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem; border-radius: 8px; margin: 2rem 0;
+        }
+        @media (max-width: 768px) {
+            .form-card { padding: 2rem 1.5rem; }
+            .level-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <h1>Seller Verification</h1>
+            <p class="subtitle">Verify your account to build trust and unlock selling features</p>
+
+            <div class="info-box">
+                <p><strong>Why verify?</strong> Verified sellers get better visibility, buyer trust, and access to higher selling limits. Plus, it protects both you and your buyers!</p>
+            </div>
+
+            <!-- Level 1: Basic Verification -->
+            <div class="verification-level active" id="level1">
+                <div class="level-header">
+                    <div class="level-title">🌟 Level 1: Basic Verification</div>
+                    <span class="level-badge required">Required</span>
+                </div>
+                <p class="level-description">Required for all sellers before listing your first item</p>
+                <ul class="requirements-list">
+                    <li>Email verification (already completed at signup)</li>
+                    <li>Phone number verification via SMS</li>
+                    <li>PayPal account connected</li>
+                </ul>
+                <div class="benefits">
+                    <div class="benefits-title">✓ Benefits Unlocked:</div>
+                    <p style="margin: 0; color: var(--text-secondary);">Can list and sell items up to $500 each • Basic seller profile</p>
+                </div>
+            </div>
+
+            <!-- Level 2: Enhanced Verification -->
+            <div class="verification-level" id="level2">
+                <div class="level-header">
+                    <div class="level-title">⭐ Level 2: Enhanced Verification</div>
+                    <span class="level-badge recommended">Recommended</span>
+                </div>
+                <p class="level-description">Recommended for regular sellers and all business sellers</p>
+                <ul class="requirements-list">
+                    <li>Photo ID upload (Driver's License or Passport)</li>
+                    <li>Address verification</li>
+                    <li>Business registration (if business seller)</li>
+                    <li>ABN verification (Australian businesses only)</li>
+                </ul>
+                <div class="benefits">
+                    <div class="benefits-title">✓ Benefits Unlocked:</div>
+                    <p style="margin: 0; color: var(--text-secondary);">Sell items up to $2,000 each • "Verified" badge on profile • Priority in search results • Faster PayPal fund release</p>
+                </div>
+            </div>
+
+            <!-- Level 3: Trusted Seller -->
+            <div class="verification-level" id="level3">
+                <div class="level-header">
+                    <div class="level-title">💎 Level 3: Trusted Seller</div>
+                    <span class="level-badge optional">Earned Status</span>
+                </div>
+                <p class="level-description">Earned through excellent selling history and customer service</p>
+                <ul class="requirements-list">
+                    <li>Completed 20+ successful sales</li>
+                    <li>Maintained 4.5+ star rating</li>
+                    <li>Zero disputes in last 6 months</li>
+                    <li>Average response time under 12 hours</li>
+                    <li>Enhanced verification completed</li>
+                </ul>
+                <div class="benefits">
+                    <div class="benefits-title">✓ Benefits Unlocked:</div>
+                    <p style="margin: 0; color: var(--text-secondary);">No selling limits • "Trusted Seller" gold badge • Featured in top sellers • Premium customer support • Reduced fees (9% instead of 10%)</p>
+                </div>
+            </div>
+
+            <!-- Verification Form -->
+            <form id="verificationForm">
+                <div class="section-title">Complete Your Verification</div>
+
+                <div id="basicVerification">
+                    <h3 style="color: var(--primary-gold); margin-bottom: 1rem;">📱 Phone Verification</h3>
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" placeholder="+61 4XX XXX XXX" required>
+                        <p class="info-text">We'll send you a verification code via SMS</p>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="sendSMS()">Send Verification Code</button>
+
+                    <div class="form-group" id="smsCode" style="display: none; margin-top: 1.5rem;">
+                        <label>Verification Code <span class="required">*</span></label>
+                        <input type="text" id="code" placeholder="Enter 6-digit code">
+                    </div>
+
+                    <h3 style="color: var(--primary-gold); margin: 2rem 0 1rem;">💳 PayPal Connection</h3>
+                    <div class="info-box">
+                        <p><strong>Connect Your PayPal Account</strong></p>
+                        <p style="margin-top: 0.5rem;">All payments on Collectors Vault are processed through PayPal. This protects both you and your buyers with PayPal's Buyer and Seller Protection programs.</p>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="connectPayPal()">
+                        Connect PayPal Account
+                    </button>
+                </div>
+
+                <div id="enhancedVerification" style="display: none; margin-top: 2rem;">
+                    <div class="section-title">Enhanced Verification (Optional)</div>
+
+                    <div class="form-group">
+                        <label>Upload Photo ID <span class="required">*</span></label>
+                        <div class="upload-area" onclick="document.getElementById('idUpload').click()">
+                            <div class="upload-icon">📄</div>
+                            <p style="color: var(--primary-gold); font-weight: 600; margin-bottom: 0.5rem;">Click to upload ID</p>
+                            <p class="info-text" style="margin-top: 0;">Driver's License or Passport • JPG, PNG, or PDF • Max 5MB</p>
+                        </div>
+                        <input type="file" id="idUpload" accept="image/*,.pdf" style="display: none;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Address <span class="required">*</span></label>
+                        <input type="text" id="address" placeholder="Street address">
+                    </div>
+
+                    <div class="form-group" id="businessFields" style="display: none;">
+                        <label>Business Name</label>
+                        <input type="text" id="businessName" placeholder="Your registered business name">
+                    </div>
+
+                    <div class="form-group" id="abnField" style="display: none;">
+                        <label>ABN (Australian Business Number)</label>
+                        <input type="text" id="abn" placeholder="12 345 678 901">
+                        <p class="info-text">We'll verify this with the ABN Lookup service</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Proof of Address</label>
+                        <div class="upload-area" onclick="document.getElementById('proofUpload').click()">
+                            <div class="upload-icon">🏠</div>
+                            <p style="color: var(--primary-gold); font-weight: 600; margin-bottom: 0.5rem;">Click to upload proof</p>
+                            <p class="info-text" style="margin-top: 0;">Utility bill, bank statement, or government document • Last 3 months</p>
+                        </div>
+                        <input type="file" id="proofUpload" accept="image/*,.pdf" style="display: none;">
+                    </div>
+
+                    <button type="button" class="btn-primary">Submit for Verification</button>
+                    <p class="info-text" style="text-align: center; margin-top: 1rem;">
+                        Verification typically takes 1-2 business days. We'll email you when complete!
+                    </p>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="showEnhanced()" style="margin-top: 2rem; background: transparent; border: 2px solid var(--primary-gold); color: var(--primary-gold);">
+                    Continue to Enhanced Verification →
+                </button>
+            </form>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <p><strong>🔒 Your Privacy Matters</strong></p>
+                <p style="margin-top: 0.5rem;">All verification documents are encrypted and stored securely. We never share your personal information with buyers or third parties. Your ID is only used to verify your identity.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendSMS() {
+            const phone = document.getElementById('phone').value;
+            if (!phone) {
+                alert('Please enter your phone number');
+                return;
+            }
+            document.getElementById('smsCode').style.display = 'block';
+            alert('Verification code sent! Check your SMS.');
+        }
+
+        function connectPayPal() {
+            alert('You will be redirected to PayPal to connect your account securely.');
+            // In production, this would redirect to PayPal OAuth
+        }
+
+        function showEnhanced() {
+            document.getElementById('basicVerification').style.display = 'none';
+            document.getElementById('enhancedVerification').style.display = 'block';
+            
+            // Show business fields if seller type is business
+            const sellerData = JSON.parse(sessionStorage.getItem('sellerData') || '{}');
+            if (sellerData.sellerType === 'business') {
+                document.getElementById('businessFields').style.display = 'block';
+                const accountData = JSON.parse(sessionStorage.getItem('accountData') || '{}');
+                if (accountData.country === 'AU') {
+                    document.getElementById('abnField').style.display = 'block';
+                }
+            }
+        }
+
+        // Make verification levels clickable
+        document.querySelectorAll('.verification-level').forEach(level => {
+            level.addEventListener('click', function() {
+                document.querySelectorAll('.verification-level').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
